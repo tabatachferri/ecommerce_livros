@@ -1,0 +1,17 @@
+{
+  "requisito": "RNF0044",
+  "modeloAjustadoInstalado": true,
+  "modelo": "livraria-hf-v1",
+  "cypress": {
+    "testes": 8,
+    "aprovados": 8,
+    "falhas": 0,
+    "navegador": "Electron",
+    "instanciaValidada": "http://localhost:8083",
+    "resultado": "output/testes/chatbot/resultado.json"
+  },
+  "testesPreparacaoEValidacaoFatos": 13,
+  "reiniciarInstanciaUsuario": true,
+  "conferenciaManualClienteNovoPendente": true,
+  "nota": "Validação dos oito cenários automatizados; não garante acerto de toda pergunta livre."
+}

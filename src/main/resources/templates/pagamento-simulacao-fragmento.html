@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><body>
+<!-- Intervenção RN0037: dados sintéticos aparecem somente com a operadora simulada ativa.
+     Esta orientação não altera RN0024/RN0025 nem permite escolher o status do pedido. -->
+<section th:fragment="guia" th:if="${simulacaoPagamento}" class="registro"
+         data-cy="guia-pagamento-simulado" aria-label="Guia de pagamento para demonstração">
+    <h2>Pagamento de demonstração — dados para testes</h2>
+    <p>Use somente cartões sintéticos da tabela. Não há cobrança real.</p>
+    <table>
+        <thead><tr><th>Bandeira</th><th>Número de teste</th><th>Retorno da operadora</th></tr></thead>
+        <tbody><tr th:each="cenario : ${cenariosPagamentoSimulado}">
+            <td th:text="${cenario.bandeira}"></td>
+            <td><code th:text="${cenario.numero}"></code></td>
+            <td th:text="${cenario.resultado}"></td>
+        </tr></tbody>
+    </table>
+    <p>Nome impresso: Cliente de teste. Código de segurança de teste: 123.
+        Selecione a bandeira correspondente. A <strong>soma dos valores distribuídos entre os cartões</strong>
+        deve corresponder ao <strong>Saldo para cartões</strong>, que já considera os cupons e inclui o frete.</p>
+    <!-- Entrega final: a mesma lista usada pela operadora informa os três cartões aprováveis na tela. -->
+    <p>Para testar <strong>três cartões diferentes e um cupom de troca</strong>, use os três números com
+        <strong>Aprovação simulada</strong> da tabela. Por exemplo: total de R$ 54,00 menos cupom de R$ 20,00
+        deixa R$ 34,00 para distribuir em R$ 10,00, R$ 10,00 e R$ 14,00. Use os valores da sua compra.</p>
+    <!-- RN0034/RN0035: explica a mesma condição aplicada na finalização pelo servidor. -->
+    <p>Cada cartão deve pagar pelo menos <strong>R$ 10,00</strong>. Se os cupons deixarem um
+        <strong>saldo total menor que R$ 10,00</strong>, é permitido pagar esse saldo no cartão.
+        Ter cupom não permite parcelas menores que R$ 10,00 quando o saldo total for de R$ 10,00 ou mais.</p>
+    <p>No checkout, confirme o endereço em <strong>Usar endereço cadastrado</strong> e o pagamento em
+        <strong>Adicionar cartão cadastrado</strong> ou <strong>Adicionar novo cartão</strong> antes de finalizar.</p>
+    <p>A finalização registra EM PROCESSAMENTO. A ação <strong>Validar pagamento</strong> na administração
+        consulta a operadora: aprovação leva a APROVADA; recusa leva a REPROVADA; indisponibilidade mantém EM PROCESSAMENTO.</p>
+    <p>Cartões fora da tabela não são autorizados pelo simulador. Pedidos já finalizados conservam os dados
+        do cartão usado na compra; alterar o cartão no perfil não modifica esses pedidos. Para testar outro cartão, inicie uma nova compra.</p>
+</section>
+</body></html>

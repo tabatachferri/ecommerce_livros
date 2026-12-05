@@ -8,6 +8,7 @@ public class EnderecoController {
 
     @GetMapping("/endereco")
     public String endereco() {
-        return "endereco";
+        // Intervenção RF0035: antiga página estática leva à seleção real de endereço.
+        return "redirect:/checkout";
     }
 }

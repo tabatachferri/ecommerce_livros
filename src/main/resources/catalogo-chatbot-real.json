@@ -1,0 +1,71 @@
+{
+  "consultadoEm": "2026-11-24",
+  "nota": "Preços de referência das editoras; podem variar. Estoque e custo de aquisição são acadêmicos, sem compra financeira real.",
+  "livros": [
+    {
+      "titulo": "Curso Intensivo de Python",
+      "autor": "Eric Matthes",
+      "isbn": "9788575228432",
+      "categoria": "Tecnologia",
+      "editora": "Novatec",
+      "ano": 2023,
+      "paginas": 624,
+      "edicao": "3",
+      "preco": "169.00",
+      "url": "https://novatec.com.br/livros/curso-intensivo-python-3ed/",
+      "sinopse": "Introdução prática à programação em Python. Trabalha variáveis, listas, classes e testes, com projetos de jogos, visualização de dados e aplicações web."
+    },
+    {
+      "titulo": "Entendendo Algoritmos",
+      "autor": "Aditya Y. Bhargava",
+      "isbn": "9788575229293",
+      "categoria": "Tecnologia",
+      "editora": "Novatec",
+      "ano": 2026,
+      "paginas": 328,
+      "edicao": "2",
+      "preco": "96.00",
+      "url": "https://novatec.com.br/livros/entendendo-algoritmos-2ed/",
+      "sinopse": "Guia ilustrado de busca, ordenação, recursão, tabelas hash, árvores e grafos. Apresenta análise de eficiência e exemplos em Python para iniciantes."
+    },
+    {
+      "titulo": "1984",
+      "autor": "George Orwell",
+      "isbn": "9788535914849",
+      "categoria": "Literatura",
+      "editora": "Companhia das Letras",
+      "ano": 2009,
+      "paginas": 416,
+      "edicao": "1",
+      "preco": "47.90",
+      "url": "https://www.companhiadasletras.com.br/livro/9788535914849/1984",
+      "sinopse": "Romance distópico sobre Winston Smith em uma sociedade de vigilância, controle da linguagem e manipulação da memória. Discute liberdade, verdade e totalitarismo."
+    },
+    {
+      "titulo": "A revolução dos bichos",
+      "autor": "George Orwell",
+      "isbn": "9788535909555",
+      "categoria": "Literatura",
+      "editora": "Companhia das Letras",
+      "ano": 2007,
+      "paginas": 152,
+      "edicao": "1",
+      "preco": "34.90",
+      "url": "https://www.companhiadasletras.com.br/livro/9788535909555/a-revolucao-dos-bichos",
+      "sinopse": "Fábula política em que animais tomam uma fazenda e os novos líderes reproduzem a opressão. Aborda poder, propaganda e desigualdade."
+    },
+    {
+      "titulo": "Sapiens (Nova edição)",
+      "autor": "Yuval Noah Harari",
+      "isbn": "9788535933925",
+      "categoria": "História",
+      "editora": "Companhia das Letras",
+      "ano": 2020,
+      "paginas": 472,
+      "edicao": "1",
+      "preco": "129.90",
+      "url": "https://www.companhiadasletras.com.br/livro/9788535933925/sapiens-nova-edicao",
+      "sinopse": "Panorama da história humana, das sociedades de caçadores-coletores à agricultura, aos impérios e à ciência. Explora cooperação, crenças e transformações sociais."
+    }
+  ]
+}

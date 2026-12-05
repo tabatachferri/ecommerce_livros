@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transações e ranking | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+</head>
+<body>
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="catalog-nav">
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
+</nav>
+<main class="wrap cliente-area"><h1>Transações e ranking</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <!-- RF0025/RN0027: histórico persistido, com estado vazio honesto enquanto não houver compras. -->
+    <p th:text="${cliente.nome}"></p>
+    <p>Ranking: <strong data-cy="ranking" th:text="${ranking}"></strong> compras efetivadas.</p>
+    <p data-cy="sem-transacoes" th:if="${#lists.isEmpty(transacoes)}">Cliente ainda não possui transações.</p>
+    <table th:unless="${#lists.isEmpty(transacoes)}">
+        <thead>
+        <tr>
+            <th>Código</th>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Status</th>
+            <th>Valor</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-cy="transacao" th:each="t : ${transacoes}">
+            <td th:text="${t.id}"></td>
+            <td th:text="${t.dataHora}"></td>
+            <td th:text="${t.descricao}"></td>
+            <td th:text="${t.status}"></td>
+            <td th:text="'R$ ' + ${#numbers.formatDecimal(t.valor,1,'POINT',2,'COMMA')}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer>
+    <div class="wrap">Livraria HF</div>
+</footer>
+</body>
+</html>

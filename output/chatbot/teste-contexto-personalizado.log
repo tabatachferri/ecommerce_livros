@@ -1,0 +1,88 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< br.com.ecommercelivros:ecommerce-livros >---------------
+[INFO] Building ecommerce-livros 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ ecommerce-livros ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Copying 46 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ecommerce-livros ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 112 source files with javac [debug parameters release 25] to target\classes
+[INFO] /C:/Users/TABATACRISTINAHENRIQ/IdeaProjects/ecommerce-livros/src/main/java/br/com/ecommercelivros/config/CargaChatbot.java: Some input files use or override a deprecated API.
+[INFO] /C:/Users/TABATACRISTINAHENRIQ/IdeaProjects/ecommerce-livros/src/main/java/br/com/ecommercelivros/config/CargaChatbot.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ ecommerce-livros ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ecommerce-livros ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ ecommerce-livros ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.ecommercelivros.ChatbotPersistenciaTests
+21:01:51.100 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.com.ecommercelivros.ChatbotPersistenciaTests]: ChatbotPersistenciaTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:01:51.547 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.com.ecommercelivros.EcommerceLivrosApplication for test class br.com.ecommercelivros.ChatbotPersistenciaTests
+21:01:51.745 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.com.ecommercelivros.ChatbotPersistenciaTests]: ChatbotPersistenciaTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:01:51.750 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.com.ecommercelivros.EcommerceLivrosApplication for test class br.com.ecommercelivros.ChatbotPersistenciaTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-29T21:01:52.685-03:00  INFO 15864 --- [ecommerce-livros] [           main] b.c.e.ChatbotPersistenciaTests           : Starting ChatbotPersistenciaTests using Java 25.0.4.1 with PID 15864 (started by TABATACRISTINAHENRIQ in C:\Users\TABATACRISTINAHENRIQ\IdeaProjects\ecommerce-livros)
+2026-11-29T21:01:52.688-03:00  INFO 15864 --- [ecommerce-livros] [           main] b.c.e.ChatbotPersistenciaTests           : The following 1 profile is active: "e2e"
+2026-11-29T21:01:55.144-03:00  INFO 15864 --- [ecommerce-livros] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T21:01:55.302-03:00  INFO 15864 --- [ecommerce-livros] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 141 ms. Found 23 JPA repository interfaces.
+2026-11-29T21:01:56.478-03:00  INFO 15864 --- [ecommerce-livros] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T21:01:56.628-03:00  INFO 15864 --- [ecommerce-livros] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-29T21:01:58.160-03:00  INFO 15864 --- [ecommerce-livros] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T21:01:58.268-03:00  INFO 15864 --- [ecommerce-livros] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T21:01:58.910-03:00  INFO 15864 --- [ecommerce-livros] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:clientes_e2e user=SA
+2026-11-29T21:01:58.914-03:00  INFO 15864 --- [ecommerce-livros] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T21:01:59.176-03:00  INFO 15864 --- [ecommerce-livros] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:clientes_e2e]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: CLIENTES_E2E/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T21:02:02.286-03:00  INFO 15864 --- [ecommerce-livros] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T21:02:02.456-03:00  INFO 15864 --- [ecommerce-livros] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T21:02:02.803-03:00  INFO 15864 --- [ecommerce-livros] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T21:02:10.484-03:00  INFO 15864 --- [ecommerce-livros] [           main] b.c.e.ChatbotPersistenciaTests           : Started ChatbotPersistenciaTests in 18.583 seconds (process running for 21.364)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.24 s -- in br.com.ecommercelivros.ChatbotPersistenciaTests
+[INFO] Running br.com.ecommercelivros.service.IaLocalOllamaContextoTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in br.com.ecommercelivros.service.IaLocalOllamaContextoTests
+[INFO] Running br.com.ecommercelivros.service.SelecaoContextoChatTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.405 s -- in br.com.ecommercelivros.service.SelecaoContextoChatTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  43.282 s
+[INFO] Finished at: 2026-11-29T21:02:15-03:00
+[INFO] ------------------------------------------------------------------------

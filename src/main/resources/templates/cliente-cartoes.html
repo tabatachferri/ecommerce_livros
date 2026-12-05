@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cartões do cliente | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+</head>
+<body>
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="catalog-nav">
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
+</nav>
+<main class="wrap cliente-area"><h1>Cartões do cliente</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <p th:text="${cliente.nome}"></p>
+    <!-- RF0027: múltiplos cartões, somente últimos quatro dígitos e um preferencial. -->
+    <article class="registro" data-cy="cartao" th:each="c : ${cartoes}"><h2
+            th:text="${c.bandeira + ' final ' + c.ultimosDigitos}"></h2>
+        <p th:text="${c.nomeImpresso}"></p><strong data-cy="preferencial"
+                                                   th:if="${c.preferencial}">Preferencial</strong>
+        <form th:unless="${c.preferencial}" method="post"
+              th:action="@{/clientes/{id}/cartoes/{cartaoId}/preferencial(id=${cliente.id},cartaoId=${c.id})}">
+            <button data-cy="definir-preferencial">Definir como preferencial</button>
+        </form>
+    </article>
+    <h2>Adicionar cartão</h2>
+    <p>Informe apenas dados de teste nesta demonstração. O código de segurança não será armazenado.</p>
+    <form method="post" th:object="${form}" data-cy="cartao-form">
+        <!-- Intervenção: erros por regra são exibidos sem trocar dados inválidos por página 500. -->
+        <div class="erros" role="alert" data-cy="erros" th:if="${#fields.hasErrors('*')}"><p>Confira os dados
+            informados:</p>
+            <ul>
+                <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}"></li>
+            </ul>
+        </div>
+        <div class="campos-grid">
+            <div class="campo"><label for="numero">Número do cartão</label><input id="numero" type="password"
+                                                                                  name="numero" value=""
+                                                                                  autocomplete="off" required
+                                                                                  maxlength="128"></div>
+            <div class="campo"><label for="nomeImpresso">Nome impresso</label><input id="nomeImpresso" type="text"
+                                                                                     th:field="*{nomeImpresso}" required
+                                                                                     maxlength="150"></div>
+            <div class="campo"><label for="bandeira">Bandeira</label><select id="bandeira" th:field="*{bandeira}">
+                <option value="">Selecione</option>
+                <option th:each="b : ${bandeiras}" th:value="${b}" th:text="${b}"></option>
+            </select></div>
+            <div class="campo"><label for="codigoSeguranca">Código de segurança</label><input id="codigoSeguranca"
+                                                                                              type="password"
+                                                                                              name="codigoSeguranca"
+                                                                                              value=""
+                                                                                              autocomplete="off"
+                                                                                              required maxlength="128">
+            </div>
+        </div>
+        <label><input type="checkbox" th:field="*{preferencial}">Preferencial</label>
+        <button data-cy="salvar">Cadastrar cartão</button>
+    </form>
+</main>
+<footer>
+    <div class="wrap">Livraria HF</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minhas compras e trocas | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body>
+<!-- Intervenção RF0041/RF0045/RN0046: apresenta somente os pedidos, as notificações e os créditos do cliente selecionado. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="wrap acoes"><a href="/livros">Livros</a><a href="/carrinho">Carrinho</a><a href="/minhas-compras">Minhas
+    compras e trocas</a></nav>
+<main class="wrap cliente-area"><h1>Minhas compras e trocas</h1>
+    <p th:text="${cliente.nome}"></p>
+    <p th:if="${erroTroca}" th:text="${erroTroca}" role="alert" class="erros" data-cy="erro-troca"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <section><h2>Compras realizadas</h2>
+        <p th:if="${pedidos.empty}">Nenhuma compra registrada.</p>
+        <article class="registro" th:each="pedido : ${pedidos}" data-cy="compra-cliente" th:attr="data-id=${pedido.id}">
+            <h3>Pedido #<span th:text="${pedido.id}"></span></h3>
+            <p>Status: <strong data-cy="compra-status" th:text="${pedido.status}"></strong></p>
+            <ul>
+                <li th:each="item : ${pedido.itens}" th:text="${item.quantidade + ' × ' + item.titulo}"></li>
+            </ul>
+            <a th:href="@{/pedido/{id}(id=${pedido.id})}">Consultar pedido</a>
+            <!-- Intervenção RN0043: o serviço também confere a entrega; ocultar o link não é a única validação. -->
+            <a th:if="${pedido.status == 'ENTREGUE'}" th:href="@{/troca(pedidoId=${pedido.id})}"
+               data-cy="solicitar-troca">Solicitar troca</a>
+        </article>
+    </section>
+    <section><h2>Solicitações de troca</h2>
+        <p th:if="${trocas.empty}">Nenhuma solicitação registrada.</p>
+        <article class="registro" th:each="troca : ${trocas}" data-cy="troca-cliente"
+                 th:attr="data-id=${troca.id},data-pedido=${troca.pedidoCompra.id},data-livro=${troca.itemPedido.livroId}">
+            <h3>Troca #<span th:text="${troca.id}"></span> — pedido #<span th:text="${troca.pedidoCompra.id}"></span>
+            </h3>
+            <p th:text="${troca.itemPedido.titulo}"></p>
+            <p>Quantidade: <strong data-cy="troca-quantidade" th:text="${troca.quantidade}"></strong></p>
+            <p>Status: <strong data-cy="troca-status" th:text="${troca.status}"></strong></p>
+            <p th:if="${troca.recebidoEm != null}">Recebido em: <span
+                    th:text="${#temporals.format(troca.recebidoEm, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+            <p th:if="${troca.cupom != null}">Cupom de troca: <strong data-cy="cupom-troca"
+                                                                      th:text="${troca.cupom.codigo}"></strong> — R$
+                <span data-cy="valor-cupom-troca" th:text="${troca.cupom.valor}"></span></p>
+        </article>
+    </section>
+    <section><h2>Notificações</h2>
+        <p th:if="${notificacoes.empty}">Nenhuma notificação de troca.</p>
+        <article th:each="notificacao : ${notificacoes}" data-cy="notificacao-troca"
+                 th:attr="data-troca=${notificacao.troca.id}">
+            <p th:text="${notificacao.mensagem}"></p>
+            <p th:text="${#temporals.format(notificacao.dataHora, 'dd/MM/yyyy HH:mm:ss')}"></p></article>
+    </section>
+    <!-- Intervenção RF0045: o código exibido é o crédito persistido e pode ser selecionado no checkout existente. -->
+    <section><h2>Meus cupons</h2>
+        <p th:if="${cupons.empty}">Nenhum cupom registrado.</p>
+        <article th:each="cupom : ${cupons}" data-cy="meu-cupom" th:attr="data-codigo=${cupom.codigo}">
+            <p><strong th:text="${cupom.codigo}"></strong> — R$ <span th:text="${cupom.valor}"></span></p>
+            <p data-cy="situacao-cupom"
+               th:text="${cupom.utilizado ? 'Utilizado' : (cupom.liberado ? 'Disponível' : 'Aguardando liberação')}"></p>
+        </article>
+    </section>
+</main>
+</body>
+</html>
+

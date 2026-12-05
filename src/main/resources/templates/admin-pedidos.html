@@ -1,73 +1,68 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
-<link rel="stylesheet" href="/custom.css">
-
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Consulta de Pedidos - ADM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consulta de pedidos | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
 </head>
-
 <body>
+<!-- Intervenção: usa a navegação da compra e exibe somente pedidos realmente registrados na base. -->
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">Livraria HF</span></a></div></header>
+<nav class="wrap acoes"><a href="/livros">Livros</a><a href="/clientes">Clientes</a><a href="/admin/estoque">Estoque</a><a href="/admin/operacoes">Histórico de operações</a><a href="/admin">Administração</a></nav>
+<main class="wrap cliente-area">
+    <h1>Consulta de pedidos</h1>
+    <!-- Intervenção RN0037: apresenta a mesma tabela utilizada no checkout e pelo simulador. -->
+    <section th:replace="~{pagamento-simulacao-fragmento :: guia}"></section>
+    <!-- Intervenção RF0043: a gestão de trocas usa pedidos próprios e preserva a listagem das compras originais. -->
+    <p><a href="/admin/trocas" data-cy="gerenciar-trocas">Gerenciar trocas e recebimentos</a></p>
+    <!-- Intervenção RF0039/RF0040: acesso administrativo é exigido para executar despacho e confirmação da entrega. -->
+    <p th:if="${adminUsuario == null}"><a href="/admin/acesso" data-cy="acesso-admin">Entrar como administrador para despachar e confirmar entregas</a></p>
+    <div th:if="${adminUsuario != null}">
+        <p>Administrador: <strong th:text="${adminUsuario}"></strong></p>
+        <form method="post" action="/admin/sair"><input type="hidden" name="_csrf" th:value="${adminCsrf}"><button type="submit" data-cy="sair-admin">Sair do acesso administrativo</button></form>
+    </div>
+    <p th:if="${erro}" th:text="${erro}" role="alert" class="erros" data-cy="erro-pagamento"></p>
+    <p th:if="${erroEntrega}" th:text="${erroEntrega}" role="alert" class="erros" data-cy="erro-entrega"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <!-- Intervenção RN0037: diferencia o retorno da operadora de demonstração da integração externa real. -->
+    <p th:if="${simulacao}" role="note">Operadora de demonstração ativa: esta validação utiliza cartões sintéticos e não realiza cobranças reais.</p>
+    <p th:unless="${simulacao}" role="note">A aprovação depende do retorno da operadora. Sem uma integração configurada, o pedido permanece EM PROCESSAMENTO.</p>
+    <p th:if="${#lists.isEmpty(pedidos)}">Nenhum pedido foi registrado.</p>
 
-<h1>Consulta de Pedidos</h1>
-
-<h2>Pedidos cadastrados</h2>
-
-<table border="1">
-
-    <thead>
-    <tr>
-        <th>Pedido</th>
-        <th>Cliente</th>
-        <th>Produto</th>
-        <th>Valor</th>
-        <th>Status</th>
-    </tr>
-    </thead>
-
-    <tbody>
-
-    <tr>
-        <td>#1001</td>
-        <td>Maria Silva</td>
-        <td>Dom Casmurro</td>
-        <td>R$ 39,90</td>
-        <td>EM ABERTO</td>
-    </tr>
-
-    <tr>
-        <td>#1002</td>
-        <td>João Santos</td>
-        <td>O Pequeno Príncipe</td>
-        <td>R$ 29,90</td>
-        <td>EM PROCESSAMENTO</td>
-    </tr>
-
-    <tr>
-        <td>#1003</td>
-        <td>Ana Souza</td>
-        <td>Harry Potter e a Pedra Filosofal</td>
-        <td>R$ 49,90</td>
-        <td>EM TRÂNSITO</td>
-    </tr>
-
-    </tbody>
-
-</table>
-
-<br>
-
-<a href="/admin/status">
-    <button type="button">Alterar status dos pedidos</button>
-</a>
-
-<br><br>
-
-<a href="/admin">
-    <button type="button">Voltar para ADM</button>
-</a>
-
+    <!-- Intervenção RN0038/RF0053: cada registro mostra a decisão persistida e a realização da baixa, sem controles para escolher o resultado. -->
+    <article class="registro" th:each="pedido : ${pedidos}" data-cy="pedido-admin" th:attr="data-id=${pedido.id}">
+        <h2>Pedido #<span th:text="${pedido.id}"></span></h2>
+        <p>Cliente: <span th:text="${pedido.cliente.nome}"></span></p>
+        <p>Registrado em: <span th:text="${#temporals.format(pedido.dataHora, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p>Total: R$ <strong th:text="${#numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}"></strong></p>
+        <p>Status: <strong data-cy="status-validacao" th:text="${pedido.status}"></strong></p>
+        <!-- Intervenção RN0039/RN0040: datas persistidas tornam as transições observáveis também após recarregar a consulta. -->
+        <p th:if="${pedido.despachadoEm != null}">Despachado em: <span data-cy="despachado-em" th:text="${#temporals.format(pedido.despachadoEm, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p th:if="${pedido.entregueEm != null}">Entrega confirmada em: <span data-cy="entregue-em" th:text="${#temporals.format(pedido.entregueEm, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <ul><li th:each="item : ${pedido.itens}" th:text="${item.quantidade + ' × ' + item.titulo}"></li></ul>
+        <p data-cy="mensagem-validacao" th:text="${pedido.mensagemValidacao != null ? pedido.mensagemValidacao : 'Pagamento ainda não validado.'}"></p>
+        <p th:if="${pedido.validadoEm != null}">Última validação: <span th:text="${#temporals.format(pedido.validadoEm, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p th:if="${pedido.origemValidacao != null}">Origem da validação: <span th:text="${pedido.origemValidacao}"></span></p>
+        <p>Baixa de estoque registrada: <strong data-cy="estoque-baixado" th:text="${pedido.estoqueBaixado ? 'Sim' : 'Não'}"></strong></p>
+        <!-- Intervenção: nos estados definitivos, o mesmo envio consulta o resultado persistido sem repetir a baixa. -->
+        <form method="post" th:action="@{/admin/pedidos/{id}/validar-pagamento(id=${pedido.id})}">
+            <!-- Intervenção RN0044: prazo vencido permite consultar o motivo, sem oferecer uma nova tentativa de aprovação. -->
+            <button type="submit" data-cy="validar-pagamento" th:text="${pedido.reservaExpirada ? 'Consultar reserva liberada' : (pedido.status == 'EM PROCESSAMENTO' ? 'Validar pagamento' : 'Consultar resultado')}">Validar pagamento</button>
+        </form>
+        <!-- Intervenção RF0039/RN0039: o botão só aparece para administrador e venda APROVADA; a mesma regra é verificada no servidor. -->
+        <form th:if="${adminUsuario != null and pedido.status == 'APROVADA'}" method="post" th:action="@{/admin/pedidos/{id}/despachar(id=${pedido.id})}">
+            <input type="hidden" name="_csrf" th:value="${adminCsrf}">
+            <button type="submit" data-cy="despachar-pedido">Despachar pedido</button>
+        </form>
+        <!-- Intervenção RF0040/RN0040: confirmar a entrega não oferece escolha arbitrária de status, rastreio ou transportadora. -->
+        <form th:if="${adminUsuario != null and pedido.status == 'EM TRANSPORTE'}" method="post" th:action="@{/admin/pedidos/{id}/confirmar-entrega(id=${pedido.id})}">
+            <input type="hidden" name="_csrf" th:value="${adminCsrf}">
+            <button type="submit" data-cy="confirmar-entrega">Confirmar entrega</button>
+        </form>
+    </article>
+</main>
 </body>
-
 </html>

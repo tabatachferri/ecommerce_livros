@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrada em estoque | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body><!-- Intervenção: fluxo de compra persistente, sem dados fictícios no navegador. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">Livraria HF</span></a></div>
+</header>
+<nav class="wrap acoes"><a href="/livros">Livros</a><a href="/carrinho">Carrinho</a><a href="/clientes">Clientes</a><a
+        href="/admin">Administração</a></nav>
+<main class="wrap cliente-area"><h1>Entrada em estoque</h1>
+    <p th:if="${erro}" th:text="${erro}" role="alert" class="erros" data-cy="erro-compra"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <!-- RF0051/RN0050: produto, quantidade, custo, fornecedor e data obrigatórios. -->
+    <form method="post" action="/admin/estoque" data-cy="estoque-form">
+        <div class="campos-grid"><label class="campo">Livro<select name="livroId" required>
+            <option th:each="l : ${livros}" th:value="${l.id}" th:text="${l.titulo}"></option>
+        </select></label>
+            <label class="campo">Quantidade<input name="quantidade" type="number" required min="1"></label><label
+                    class="campo">Custo unitário (R$)<input name="custo" type="number" required min="0.01" step="0.01"></label><label
+                    class="campo">Fornecedor<select name="fornecedor" required>
+                <option th:each="f : ${fornecedores}" th:value="${f.nome}" th:text="${f.nome}"></option>
+            </select></label>
+            <label class="campo">Data de entrada<input name="dataEntrada" type="date" th:value="${hoje}"
+                                                       required></label></div>
+        <button type="submit" data-cy="salvar-estoque">Registrar entrada</button>
+    </form>
+    <table>
+        <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Estoque</th>
+            <th>Preço de venda</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${livros}" data-cy="estoque-livro" th:attr="data-id=${l.id}">
+            <td th:text="${l.titulo}"></td>
+            <td th:text="${l.estoque}"></td>
+            <td th:text="${l.preco}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/admin/livros">Cadastrar outro livro</a></main>
+</body>
+</html>

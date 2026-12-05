@@ -1,138 +1,65 @@
 package br.com.ecommercelivros.model;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
+import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+/** RF0021–RF0027: cadastro único com endereços e cartões relacionados, sem exclusão física. */
 @Entity
 public class Cliente {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // Intervenção: propriedades explícitas mantêm os dados exigidos pelo DRS.
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nome;
-    private String cpf;
-    private String email;
+
+    private String genero;
+
+    private String tipoTelefone;
+
+    private String ddd;
+
     private String telefone;
+
+    private LocalDate dataNascimento;
+    @Column(nullable = false, unique = true)
+    private String cpf;
+    @Column(nullable = false, unique = true)
+    private String email;
+    @Column(nullable = false, length = 512)
     private String senha;
 
-    // Endereço
-    private String cep;
-    private String logradouro;
-    private String numero;
-    private String bairro;
-    private String cidade;
-    private String estado;
-
     private boolean ativo = true;
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
+    private List<EnderecoCliente> enderecos = new ArrayList<>();
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
+    private List<CartaoCliente> cartoes = new ArrayList<>();
 
-    public Cliente() {}
+    // Intervenção: acessores usados pelo JPA, Spring MVC e Thymeleaf.
+    public Long getId() { return id; }
+    public void setId(Long valor) { this.id = valor; }
+    public String getNome() { return nome; }
+    public void setNome(String valor) { this.nome = valor; }
+    public String getGenero() { return genero; }
+    public void setGenero(String valor) { this.genero = valor; }
+    public String getTipoTelefone() { return tipoTelefone; }
+    public void setTipoTelefone(String valor) { this.tipoTelefone = valor; }
+    public String getDdd() { return ddd; }
+    public void setDdd(String valor) { this.ddd = valor; }
+    public String getTelefone() { return telefone; }
+    public void setTelefone(String valor) { this.telefone = valor; }
+    public LocalDate getDataNascimento() { return dataNascimento; }
+    public void setDataNascimento(LocalDate valor) { this.dataNascimento = valor; }
+    public String getCpf() { return cpf; }
+    public void setCpf(String valor) { this.cpf = valor; }
+    public String getEmail() { return email; }
+    public void setEmail(String valor) { this.email = valor; }
+    public String getSenha() { return senha; }
+    public void setSenha(String valor) { this.senha = valor; }
+    public boolean isAtivo() { return ativo; }
+    public void setAtivo(boolean valor) { this.ativo = valor; }
+    public List<EnderecoCliente> getEnderecos() { return enderecos; }
+    public void setEnderecos(List<EnderecoCliente> valor) { this.enderecos = valor; }
+    public List<CartaoCliente> getCartoes() { return cartoes; }
+    public void setCartoes(List<CartaoCliente> valor) { this.cartoes = valor; }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getTelefone() {
-        return telefone;
-    }
-
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-    // Getters e setters do endereço
-
-    public String getCep() {
-        return cep;
-    }
-
-    public void setCep(String cep) {
-        this.cep = cep;
-    }
-
-    public String getLogradouro() {
-        return logradouro;
-    }
-
-    public void setLogradouro(String logradouro) {
-        this.logradouro = logradouro;
-    }
-
-    public String getNumero() {
-        return numero;
-    }
-
-    public void setNumero(String numero) {
-        this.numero = numero;
-    }
-
-    public String getBairro() {
-        return bairro;
-    }
-
-    public void setBairro(String bairro) {
-        this.bairro = bairro;
-    }
-
-    public String getCidade() {
-        return cidade;
-    }
-
-    public void setCidade(String cidade) {
-        this.cidade = cidade;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    public boolean isAtivo() {
-        return ativo;
-    }
-
-    public void setAtivo(boolean ativo) {
-        this.ativo = ativo;
-    }
 }

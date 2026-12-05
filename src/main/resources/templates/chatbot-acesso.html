@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar na Livraria HF</title><link rel="stylesheet" href="/custom.css"><link rel="stylesheet" href="/cliente.css"></head>
+<body><main class="wrap cliente-area">
+<!-- RNF0044: credenciais do cadastro de cliente, distintas da conta administrativa. -->
+<!-- Navegação: acesso único do cliente ao catálogo, compras e chatbot. -->
+<h1>Entrar na sua conta</h1><p>Acesse para comprar livros e receber recomendações personalizadas.</p>
+<p th:if="${erro}" th:text="${erro}" role="alert"></p>
+<form method="post" action="/chatbot/acesso" data-cy="login-chat">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+<label>E-mail<input type="email" name="email" required maxlength="255" autocomplete="username"></label>
+<label>Senha<input type="password" name="senha" required maxlength="1024" autocomplete="current-password"></label>
+<button type="submit">Entrar</button></form>
+<p><a href="/cadastro">Criar cadastro</a> · <a href="/livros">Voltar ao catálogo</a></p>
+</main></body></html>

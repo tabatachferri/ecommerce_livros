@@ -1,143 +1,47 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
-<link rel="stylesheet" href="/custom.css">
-
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Gráfico de Análise - ADM</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Histórico de vendas por categoria</title>
+    <link rel="stylesheet" href="/custom.css">
+    <script src="/historico-vendas.js" defer></script>
 </head>
-
 <body>
-
-<h1>Gráfico de Análise</h1>
-
-<h2>Pedidos por status</h2>
-
-<table border="1">
-    <thead>
-    <tr>
-        <th>Status</th>
-        <th>Quantidade</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    <tr>
-        <td>EM ABERTO</td>
-        <td>5</td>
-    </tr>
-
-    <tr>
-        <td>EM PROCESSAMENTO</td>
-        <td>8</td>
-    </tr>
-
-    <tr>
-        <td>PAGAMENTO REALIZADO</td>
-        <td>12</td>
-    </tr>
-
-    <tr>
-        <td>EM TRÂNSITO</td>
-        <td>7</td>
-    </tr>
-
-    <tr>
-        <td>ENTREGUE</td>
-        <td>18</td>
-    </tr>
-    </tbody>
-</table>
-
-<br>
-
-
-<h2>Gráfico de linhas - Pedidos por status</h2>
-
-<canvas id="graficoPedidos" width="700" height="350"></canvas>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-    const ctx = document.getElementById('graficoPedidos');
-
-    new Chart(ctx, {
-        type: 'line',
-
-        data: {
-            labels: [
-                'EM ABERTO',
-                'EM PROCESSAMENTO',
-                'PAGAMENTO REALIZADO',
-                'EM TRÂNSITO',
-                'ENTREGUE'
-            ],
-
-            datasets: [{
-                label: 'Quantidade de pedidos',
-
-                data: [5, 8, 12, 7, 18],
-
-                borderWidth: 2,
-
-                fill: false
-            }]
-        },
-
-        options: {
-            responsive: false,
-
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    title: {
-                        display: true,
-                        text: 'Quantidade de pedidos'
-                    }
-                },
-
-                x: {
-                    title: {
-                        display: true,
-                        text: 'Status do pedido'
-                    }
-                }
-            }
-        }
-    });
-</script>
-
-<br>
-
-<div style="width: 160px; height: 50px; background-color: lightgray;">
-    EM PROCESSAMENTO
-</div>
-
-<br>
-
-<div style="width: 240px; height: 50px; background-color: lightgray;">
-    PAGAMENTO REALIZADO
-</div>
-
-<br>
-
-<div style="width: 140px; height: 50px; background-color: lightgray;">
-    EM TRÂNSITO
-</div>
-
-<br>
-
-<div style="width: 300px; height: 50px; background-color: lightgray;">
-    ENTREGUE
-</div>
-
-<br><br>
-
-<a href="/admin">
-    <button type="button">Voltar para ADM</button>
-</a>
-
+<main style="max-width:1100px;margin:24px auto;padding:16px">
+    <!-- Intervenção RF0055: filtros reais. O servidor valida novamente e protege os dois endpoints. -->
+    <h1>Histórico de vendas por categoria</h1><a href="/admin">Administração</a>
+    <form id="filtros-historico" data-cy="filtros-historico">
+        <label>Data de início <input type="date" name="inicio" required data-cy="inicio"></label>
+        <label>Data de fim <input type="date" name="fim" required data-cy="fim"></label>
+        <fieldset>
+            <legend>Categorias a comparar</legend>
+            <label th:each="categoria : ${categorias}" style="display:inline-block;margin:8px">
+                <input type="checkbox" name="categorias" th:value="${categoria}" data-cy="categoria"><span
+                    th:text="${categoria}"></span></label>
+        </fieldset>
+        <button type="submit" data-cy="consultar-historico">Consultar</button>
+    </form>
+    <p>Somente compras ENTREGUE. Período pela data da compra, com início e fim inclusivos.</p>
+    <p>Valor dos produtos: quantidade × preço na compra, sem frete. Categorias de um mesmo livro podem se sobrepor.</p>
+    <p role="alert" id="erro-historico" data-cy="erro-historico"></p>
+    <!-- Intervenção RNF0043: SVG local evita dependência de CDN e oferece eixos, pontos, linhas e legenda acessíveis. -->
+    <section id="resultado-historico" hidden data-cy="resultado-historico">
+        <svg id="grafico-historico" viewBox="0 0 1000 430" role="img"
+             aria-label="Gráfico de linhas de vendas em reais por mês e categoria" style="width:100%;background:white"
+             data-cy="grafico-linhas"></svg>
+        <!-- Intervenção RNF0045/RNF0046: legenda inferior e tooltip exato, também acessível por foco. -->
+        <p id="valor-ponto-historico" role="tooltip" hidden></p>
+        <div id="legenda-historico" data-cy="legenda-historico"></div>
+        <p id="situacao-historico" aria-live="polite"></p>
+        <details>
+            <summary>Valores apresentados no gráfico</summary>
+            <table border="1" data-cy="tabela-historico">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+        </details>
+    </section>
+</main>
 </body>
-
 </html>

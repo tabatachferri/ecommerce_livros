@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histórico cadastral | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+</head>
+<body>
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="catalog-nav">
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
+</nav>
+<main class="wrap cliente-area"><h1>Histórico cadastral</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <!-- RNF0012: permite comprovar data, hora, responsável e dados antes/depois de cada escrita. -->
+    <p th:text="${cliente.nome}"></p>
+    <article class="registro" data-cy="log" th:each="l : ${logs}"><h2 th:text="${l.operacao}"></h2>
+        <p th:text="${l.dataHora + ' / ' + l.usuario}"></p>
+        <h3>Antes</h3>
+        <p th:text="${l.antes}"></p>
+        <h3>Depois</h3>
+        <p th:text="${l.depois}"></p></article>
+</main>
+<footer>
+    <div class="wrap">Livraria HF</div>
+</footer>
+</body>
+</html>

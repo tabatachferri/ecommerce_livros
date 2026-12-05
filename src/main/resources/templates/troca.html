@@ -1,56 +1,54 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
-<link rel="stylesheet" href="/custom.css">
-
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Solicitar Troca</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitar troca | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
 </head>
-
 <body>
-
-<h1>Solicitar Troca</h1>
-
-<h2>Item do pedido</h2>
-
-<p><strong>Pedido:</strong> #1001</p>
-<p><strong>Produto:</strong> Dom Casmurro</p>
-<p><strong>Quantidade:</strong> 1</p>
-
-<h2>Motivo da troca</h2>
-
-<select>
-    <option>Selecione o motivo</option>
-    <option>Produto com defeito</option>
-    <option>Produto danificado</option>
-    <option>Produto incorreto</option>
-    <option>Desistência</option>
-</select>
-
-<br><br>
-
-<label>Observações:</label>
-
-<br>
-
-<textarea rows="5" cols="40"
-          placeholder="Informe o motivo da troca"></textarea>
-
-<br><br>
-
-<button type="button">Solicitar troca</button>
-
-<br><br>
-
-<a href="/despacho">
-    <button type="button">Informar despacho do item</button>
-</a>
-
-<a href="/pedido">
-    <button type="button">Voltar ao pedido</button>
-</a>
-
+<!-- Intervenção RF0041/RN0043: substitui os exemplos fixos por itens da compra autorizada para o cliente da sessão. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="wrap acoes"><a href="/minhas-compras">Minhas compras e trocas</a><a href="/livros">Livros</a></nav>
+<main class="wrap cliente-area">
+    <h1>Solicitar troca</h1>
+    <p>Pedido #<strong th:text="${pedido.id}"></strong> — <span th:text="${pedido.status}"></span></p>
+    <p th:unless="${pedido.status == 'ENTREGUE'}" role="alert">Somente itens de pedidos ENTREGUE podem receber uma nova
+        solicitação de troca.</p>
+    <p>Informe a quantidade de cada livro que deseja trocar. Zero indica que o item não será selecionado.</p>
+    <!-- Intervenção: um identificador técnico preserva o mesmo resultado ao reenviar este formulário. Não se pede motivo ou prazo não definido no DRS. -->
+    <form method="post" th:action="@{/pedidos/{id}/trocas(id=${pedido.id})}" data-cy="solicitar-troca-form">
+        <input type="hidden" name="chaveSolicitacao" th:value="${chaveSolicitacao}">
+        <table>
+            <thead>
+            <tr>
+                <th>Livro</th>
+                <th>Quantidade comprada</th>
+                <th>Disponível para solicitar</th>
+                <th>Quantidade para troca</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${pedido.itens}" data-cy="item-troca"
+                th:attr="data-item=${item.id},data-livro=${item.livroId}">
+                <td th:text="${item.titulo}"></td>
+                <td th:text="${item.quantidade}"></td>
+                <td data-cy="saldo-troca" th:text="${saldoTroca[item.id]}"></td>
+                <td><label>Quantidade <input type="number" th:name="${'quantidades[' + item.id + ']'}" value="0" min="0"
+                                             th:max="${saldoTroca[item.id]}" required
+                                             th:disabled="${pedido.status != 'ENTREGUE' or saldoTroca[item.id] == 0}"></label>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <button type="submit" data-cy="confirmar-solicitacao-troca" th:disabled="${pedido.status != 'ENTREGUE'}">
+            Solicitar troca dos livros selecionados
+        </button>
+    </form>
+</main>
 </body>
-
 </html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alterar senha | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+</head>
+<body>
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="catalog-nav">
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
+</nav>
+<main class="wrap cliente-area"><h1>Alterar senha</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <p th:text="${cliente.nome}"></p>
+    <!-- RF0028: somente senha é alterada, após conferir senha atual e confirmação. -->
+    <form method="post" th:object="${form}" data-cy="senha-form">
+        <!-- Intervenção: erros por regra são exibidos sem trocar dados inválidos por página 500. -->
+        <div class="erros" role="alert" data-cy="erros" th:if="${#fields.hasErrors('*')}"><p>Confira os dados
+            informados:</p>
+            <ul>
+                <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}"></li>
+            </ul>
+        </div>
+        <div class="campos-grid">
+            <div class="campo"><label for="senhaAtual">Senha atual</label><input id="senhaAtual" type="password"
+                                                                                 name="senhaAtual" value=""
+                                                                                 autocomplete="off" required
+                                                                                 maxlength="128"></div>
+            <div class="campo"><label for="senha">Nova senha</label><input id="senha" type="password" name="senha"
+                                                                           value="" autocomplete="off" required
+                                                                           maxlength="128"></div>
+            <div class="campo"><label for="confirmacaoSenha">Confirmar nova senha</label><input id="confirmacaoSenha"
+                                                                                                type="password"
+                                                                                                name="confirmacaoSenha"
+                                                                                                value=""
+                                                                                                autocomplete="off"
+                                                                                                required
+                                                                                                maxlength="128"></div>
+        </div>
+        <button data-cy="salvar">Alterar senha</button>
+    </form>
+</main>
+<footer>
+    <div class="wrap">Livraria HF</div>
+</footer>
+</body>
+</html>

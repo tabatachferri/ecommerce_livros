@@ -1,0 +1,88 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< br.com.ecommercelivros:ecommerce-livros >---------------
+[INFO] Building ecommerce-livros 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.1.1:run (default-cli) > test-compile @ ecommerce-livros >>>
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ ecommerce-livros ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Copying 46 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ecommerce-livros ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 113 source files with javac [debug parameters release 25] to target\classes
+[INFO] /C:/Users/TABATACRISTINAHENRIQ/IdeaProjects/ecommerce-livros/src/main/java/br/com/ecommercelivros/config/CargaChatbot.java: Some input files use or override a deprecated API.
+[INFO] /C:/Users/TABATACRISTINAHENRIQ/IdeaProjects/ecommerce-livros/src/main/java/br/com/ecommercelivros/config/CargaChatbot.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ ecommerce-livros ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ecommerce-livros ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] <<< spring-boot:4.1.1:run (default-cli) < test-compile @ ecommerce-livros <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.1.1:run (default-cli) @ ecommerce-livros ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-29T23:04:11.277-03:00  INFO 17932 --- [ecommerce-livros] [           main] b.c.e.EcommerceLivrosApplication         : Starting EcommerceLivrosApplication using Java 25.0.4.1 with PID 17932 (C:\Users\TABATACRISTINAHENRIQ\IdeaProjects\ecommerce-livros\target\classes started by TABATACRISTINAHENRIQ in C:\Users\TABATACRISTINAHENRIQ\IdeaProjects\ecommerce-livros)
+2026-11-29T23:04:11.283-03:00  INFO 17932 --- [ecommerce-livros] [           main] b.c.e.EcommerceLivrosApplication         : The following 1 profile is active: "postgres"
+2026-11-29T23:04:12.563-03:00  INFO 17932 --- [ecommerce-livros] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T23:04:12.731-03:00  INFO 17932 --- [ecommerce-livros] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 149 ms. Found 23 JPA repository interfaces.
+2026-11-29T23:04:13.729-03:00  INFO 17932 --- [ecommerce-livros] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+2026-11-29T23:04:13.762-03:00  INFO 17932 --- [ecommerce-livros] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T23:04:13.764-03:00  INFO 17932 --- [ecommerce-livros] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-29T23:04:13.881-03:00  INFO 17932 --- [ecommerce-livros] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2496 ms
+2026-11-29T23:04:14.255-03:00  INFO 17932 --- [ecommerce-livros] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T23:04:14.396-03:00  INFO 17932 --- [ecommerce-livros] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-29T23:04:15.415-03:00  INFO 17932 --- [ecommerce-livros] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T23:04:15.488-03:00  INFO 17932 --- [ecommerce-livros] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T23:04:15.733-03:00  INFO 17932 --- [ecommerce-livros] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7c8f047a
+2026-11-29T23:04:15.735-03:00  INFO 17932 --- [ecommerce-livros] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T23:04:15.890-03:00  INFO 17932 --- [ecommerce-livros] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/ecommerce_livros]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: ecommerce_livros/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T23:04:18.508-03:00  INFO 17932 --- [ecommerce-livros] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T23:04:18.697-03:00  INFO 17932 --- [ecommerce-livros] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T23:04:18.810-03:00  INFO 17932 --- [ecommerce-livros] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T23:04:24.189-03:00  INFO 17932 --- [ecommerce-livros] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+2026-11-29T23:04:24.195-03:00  INFO 17932 --- [ecommerce-livros] [           main] b.c.e.EcommerceLivrosApplication         : Started EcommerceLivrosApplication in 13.601 seconds (process running for 14.482)
+2026-11-29T23:04:24.448-03:00  INFO 17932 --- [ecommerce-livros] [nio-8083-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T23:04:24.450-03:00  INFO 17932 --- [ecommerce-livros] [nio-8083-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T23:04:24.454-03:00  INFO 17932 --- [ecommerce-livros] [nio-8083-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:36 min
+[INFO] Finished at: 2026-11-29T23:07:31-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.1.1:run (default-cli) on project ecommerce-livros: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

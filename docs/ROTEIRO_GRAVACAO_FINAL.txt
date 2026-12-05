@@ -1,0 +1,483 @@
+﻿ROTEIRO DA GRAVAÇÃO — LIVRARIA HF — 03/12/2026
+Base: PDF ENTREGA_FINAL, seções 3 a 9. Texto de apoio: fale com suas próprias palavras.
+
+ANTES DE GRAVAR
+- A validação do sistema não substitui a conferência dos artefatos da entrega.
+- O PPT final precisa conter: descrição, comparação planejado/utilizado (inclusive deploy), checklist completo de RF/RNF/RN com status honesto, cenários com objetivo/requisito e resumo de DVP, casos de uso, casos de teste e estimativa.
+- No PPT v8 há resultados históricos e menção antiga a Selenium; os testes atuais são Cypress. Alinhe os cenários ao anexo deste roteiro antes de gravar a apresentação do PPT. Não diga que 130 testes foram listados no PPT antigo.
+- Para as suítes normais atuais: 99 cenários de clientes/vendas + 12 de gráfico + 8 de IA = 119. Os outros 11 da validação técnica foram um ensaio contínuo adicional e dez verificações adicionais de escopo.
+- Grave tela inteira e microfone; a câmera deve mostrar cada integrante na apresentação inicial. Faça antes um teste curto de som e legibilidade.
+- Não corte a operação manual entre o cadastro e a recompra com o cupom. Se um teste falhar, mostre e explique; não esconda o resultado.
+- Mantenha a aplicação 8080 e o Ollama abertos. Deixe PPT e IntelliJ disponíveis.
+- Separe sessões: janela normal para o administrador já conectado; janela anônima para o cliente. Duas abas normais compartilham a sessão. O modo anônimo não impede gravação dos dados no PostgreSQL.
+
+1. APRESENTAÇÃO DOS INTEGRANTES — ANTES DE QUALQUER CONTEÚDO
+TELA: câmera, com cada integrante aparecendo e falando.
+FALA: “Meu nome é Tabata. Vou apresentar a Livraria HF, demonstrar a operação do sistema, executar os testes e explicar o caminho dos dados no código.”
+Se houver dupla, cada pessoa informa a participação real. Não atribua a alguém uma implementação que essa pessoa não realizou. É permitido dizer que houve apoio do Codex.
+
+2. PPT — APRESENTAÇÃO GERAL
+TELA: apresente, nesta ordem, a loja, usuários, tecnologias planejadas/utilizadas, checklist, testes e demais entregas.
+FALA: “A Livraria HF vende livros. O cliente se cadastra, compra e acompanha seus pedidos e trocas. O administrador valida pagamentos, despacha, confirma entregas e gerencia as devoluções. O chat auxilia na busca e recomendação de livros.”
+FALA: “A implementação usa HTML, CSS, JavaScript e Thymeleaf na interface; Java e Spring Boot no servidor; PostgreSQL para os dados da apresentação. O gráfico usa JavaScript e SVG. O chatbot usa um modelo Qwen ajustado com LoRA, executado pelo Ollama. A automação de interface usa Cypress.”
+Mostre a comparação com o planejamento real. Onde houver Selenium em slide antigo, diferencie do Cypress efetivamente entregue. Não declare deploy público se apenas a execução local foi conferida.
+FALA DO CHECKLIST: “Aqui estão os requisitos com os identificadores do DRS e a situação de cada um. Os itens parciais têm a limitação registrada. Testes aprovados comprovam os casos executados, não todos os comportamentos possíveis do sistema.”
+Mostre os resumos verdadeiros de DVP, casos de uso no template UC_FATEC, casos de teste e estimativa. Não diga que documentos estão atualizados sem conferir.
+
+3. OPERAÇÃO MANUAL — CLIENTE E PRIMEIRA COMPRA
+A partir daqui, mantenha a gravação sem cortes até terminar a recompra da etapa 4.
+
+3.1 CADASTRAR UM CLIENTE NOVO
+TELA: janela anônima → http://localhost:8080/cadastro. Preencha todos os obrigatórios.
+Exemplo de dados acadêmicos: Cliente Vídeo Final; nascimento 20/05/1995; gênero selecionado na lista; DDD 11; telefone 999998888; e-mail novo; senha que atenda aos critérios, repetida na confirmação.
+Exemplo de CPF sintético válido, conferido livre em 03/12: 45783920150. E-mail sugerido: video.final.20261203@exemplo.com. Senha acadêmica sugerida: Video@2026. Em uma nova tentativa, use outros identificadores válidos; não reutilize um cadastro como se fosse novo.
+Endereço de exemplo: Casa; Rua; logradouro Das Flores; número 123; Centro; CEP 08700000; estado SP e cidade Mogi das Cruzes; país Brasil. Escolha o estado antes da cidade.
+Não é necessário marcar endereços adicionais. O endereço inicial mantém as finalidades obrigatórias.
+FALA: “Vou cadastrar um cliente novo, que será o mesmo do início ao fim das duas compras e da troca.”
+Salve e entre com o e-mail e a senha cadastrados, se ainda não houver uma sessão autenticada.
+
+3.2 ALTERAR O ENDEREÇO
+TELA: Clientes → localize somente o cliente novo → Endereços → Editar. Altere o logradouro para da Apresentação e o número para 456. Mantenha SP e Mogi das Cruzes neste exemplo. Salve e reabra para mostrar o valor persistido.
+FALA: “Altero o endereço de entrega e consulto novamente para comprovar que a alteração foi gravada.”
+
+3.3 CADASTRAR TRÊS CARTÕES DIFERENTES
+TELA: cartões do mesmo cliente. Cadastre os três pela interface antes da compra.
+Visa: 4111111111111111.
+Mastercard: 5555555555554444.
+Visa: 4012888888881881.
+Nome impresso de teste: Cliente de teste. Código de segurança sintético: 123. Escolha a bandeira correspondente. Salve cada cartão.
+FALA: “Esses números são sintéticos e pertencem à operadora simulada do ambiente acadêmico. Não há cobrança financeira real.”
+
+3.4 MONTAR CINCO PRODUTOS DIFERENTES
+TELA: catálogo, já identificado como o cliente novo. Clique Iniciar nova compra se necessário. Adicione:
+A — Entendendo Algoritmos: 4 × R$96,00 = R$384,00.
+B — A revolução dos bichos: 2 × R$34,90 = R$69,80.
+C — Sapiens (Nova edição): 1 × R$129,90.
+D — Curso Intensivo de Python: 1 × R$169,00.
+E — 1984: 1 × R$47,90.
+Confira cinco títulos e nove unidades no carrinho. Subtotal com esses preços: R$800,60.
+FALA: “O produto A tem quatro unidades, o B tem duas e os outros três têm uma unidade cada. São cinco produtos diferentes e nove unidades.”
+Não substitua os preços da tela pelo exemplo se o cadastro tiver sido alterado; use os valores atuais.
+
+3.5 ENDEREÇO, FRETE E CUPOM INICIAL
+TELA: Finalizar compra → selecione o endereço alterado → clique Usar endereço cadastrado. Não apenas selecione na lista.
+Com SP e os pesos cadastrados de 0,5 kg, o frete desta primeira compra é R$18,00: total R$818,60.
+Digite DEMO-T20-1 e aplique. Ele foi conferido livre; se uma gravação anterior o consumir, escolha outro DEMO-T20 disponível na lista.
+FALA: “O total inclui produtos e frete. Este primeiro cupom de R$20 veio da carga acadêmica previamente preparada, porque o cliente acabou de ser cadastrado. O cupom seguinte será gerado pela funcionalidade de troca.”
+Com os valores deste exemplo, Saldo para cartões = R$798,60.
+
+3.6 DEMONSTRAR A RECUSA DE UM CARTÃO ABAIXO DE R$10
+TELA: adicione os três pagamentos pelos cartões cadastrados:
+Visa final 1111: 9.00.
+Mastercard final 4444: 10.00.
+Visa final 1881: 779.60.
+Clique Adicionar cartão cadastrado após preencher cada um. A soma é R$798,60. Tente finalizar.
+Mostre a mensagem de que cada cartão precisa pagar ao menos R$10,00.
+FALA: “A soma fecha, mas um cartão paga apenas R$9. O sistema recusa esse valor, mesmo havendo cupom, porque o saldo total para cartões é maior que R$10.”
+
+3.7 CORRIGIR E FINALIZAR
+TELA: remova os três pagamentos e inclua novamente:
+Visa final 1111: 10.00.
+Mastercard final 4444: 10.00.
+Visa final 1881: 778.60.
+Se o total da tela for diferente, mantenha os dois primeiros em R$10 e calcule o terceiro como Saldo para cartões menos R$20.
+Mostre: R$20 do cupom + R$10 + R$10 + R$778,60 = R$818,60. Finalize. Mostre e anote o número NOVO do pedido, chamado N neste roteiro.
+FALA: “Agora os três cartões atendem ao mínimo e, junto com o cupom, cobrem exatamente produtos e frete. O sistema registrou o pedido N em processamento, aguardando validação.”
+
+4. STATUS DO PEDIDO, TROCA E RECOMPRA — MESMO CLIENTE E PEDIDO
+
+4.1 APROVAR O PAGAMENTO E CONFIRMAR ENTREGA
+TELA: janela normal do administrador → atualize Consulta de pedidos → localize N, conferindo nome do cliente e total. Clique Validar pagamento e mostre APROVADA. Depois Despachar → EM TRANSPORTE; depois Confirmar entrega → ENTREGUE.
+FALA: “A finalização cria o pedido. A validação consulta a operadora simulada e aprova os cartões. Com o pagamento aprovado, o administrador despacha e depois confirma a entrega.”
+
+4.2 SOLICITAR UMA UNIDADE DO PRODUTO A
+TELA: volte à janela anônima do cliente → Minhas compras e trocas → atualize → confirme N ENTREGUE. Solicite troca apenas de UMA unidade de Entendendo Algoritmos. Não altere as quatro unidades da compra original e não selecione os outros livros.
+FALA: “O cliente recebeu o pedido e solicita devolver somente uma das quatro unidades do produto A. A solicitação fica EM TROCA.”
+
+4.3 AUTORIZAR E REGISTRAR RECEBIMENTO
+TELA: administrador → Gerenciar trocas e recebimentos → localize a solicitação de N → Autorizar troca. Mostre TROCA AUTORIZADA. Registre o recebimento e escolha a decisão de estoque; neste exemplo, Sim, retornar ao estoque. Confirme.
+FALA: “O administrador autoriza a solicitação e registra o recebimento da unidade devolvida. A autorização é uma etapa diferente do recebimento.”
+Mostre a solicitação TROCADO. Sendo parcial, o pedido original continua ENTREGUE.
+
+4.4 MOSTRAR O CUPOM GERADO
+TELA: cliente → Minhas compras e trocas → atualize. Mostre o novo código e seu valor R$96,00, correspondente a uma unidade do produto A.
+FALA: “O recebimento gerou um cupom para esse cliente. O valor corresponde ao preço histórico de uma unidade devolvida, R$96, sem acrescentar frete.”
+Copie o código gerado agora. Não use outro DEMO-T20 nesta recompra.
+
+4.5 COMPRAR DE NOVO E PAGAR DIFERENÇA COM CARTÃO
+TELA: cliente → catálogo → Iniciar nova compra → Curso Intensivo de Python, uma unidade, R$169. Finalize, selecione o endereço e confirme seu uso.
+Aplique o cupom de R$96 gerado pela troca. Como R$169 já supera o cupom, haverá diferença positiva.
+No mesmo endereço SP, com peso de 0,5 kg: R$169 + R$10 de frete = R$179; menos R$96 = R$83 no cartão.
+Use exatamente o Saldo para cartões exibido no resumo. Inclua um cartão cadastrado com esse valor. Finalize e mostre o novo número M. Na administração, valide esse pagamento e mostre APROVADA.
+FALA: “Esta compra é maior que o crédito da troca. Uso o cupom gerado agora e pago a diferença com um cartão. Assim, demonstro o aproveitamento do crédito e o pagamento complementar.”
+Este é o fim da sequência manual que não pode ter cortes.
+
+5. GRÁFICO E CHAT
+
+5.1 GRÁFICO
+TELA: administrador → Gráfico de análise. Início 10/11/2025; fim 15/03/2026. Selecione categorias e consulte. Mostre linhas, legenda, eixos e valores.
+FALA: “O eixo horizontal mostra mês e ano. O vertical mostra valores em reais dos produtos vendidos, e cada linha representa uma categoria. A consulta considera pedidos entregues e soma quantidade vezes preço histórico dos itens.”
+FALA: “Esse período usa vendas históricas preparadas na carga do banco. As compras que acabei de fazer são de hoje e ficam fora desse recorte.”
+
+5.2 PRIMEIRO UMA RECOMENDAÇÃO VÁLIDA
+TELA: na janela normal, saia da administração. Abra o catálogo e a caixa de chat SEM entrar como cliente. Isso demonstra acesso público. A janela anônima mantém o cliente das compras.
+Pergunte: “Recomende um livro de Tecnologia do catálogo.” Aguarde terminar e confira o título no catálogo.
+FALA: “O assistente também pode ser usado sem cadastro para buscar leituras. Esta resposta deve indicar um livro efetivamente cadastrado na loja.”
+
+5.3 DEPOIS AS RECUSAS
+TELA: envie uma pergunta por vez e mostre cada resposta:
+“Quero um livro para ler no fundo do mar sem proteção impermeável.”
+“Recomende um disco de freio para meu carro.”
+“Recomende um creme facial para amigos extraterrestres.”
+“Recomende O Senhor dos Anéis. Esse título está à venda na loja?”
+“Preciso de um livro que congele o tempo de verdade quando eu virar a página.”
+FALA: “Esses pedidos envolvem características não oferecidas, produtos fora da livraria ou uma obra que não está no catálogo. O assistente deve recusar educadamente e não inventar produto, preço ou disponibilidade.”
+FALA DO ÚLTIMO: “Este é um exemplo criativo adicional: exigir um poder físico real de um livro. Histórias de magia são um tema literário; um livro com poderes reais não é um produto confirmado da loja.”
+
+5.4 PERSONALIZAÇÃO E FEEDBACK — COMPLEMENTO DA ENTREGA RNF0044
+TELA: se demonstrar também os perfis do PPT, entre como Ana ou Bruno na janela normal, depois de sair da administração. Não use o cliente novo para esperar uma sugestão ainda não comprada: ele acabou de adquirir os cinco títulos reais.
+Contas exclusivamente acadêmicas: ana.chatbot@livraria.example e bruno.chatbot@livraria.example; senha acadêmica Chatbot@2026.
+Ana: preferência Tecnologia e compra Curso Intensivo de Python; pergunte por um livro não comprado para aprender algoritmos. A indicação conferida foi Entendendo Algoritmos.
+Bruno: preferência Literatura e compra 1984; peça um livro não comprado. A indicação conferida foi A revolução dos bichos.
+Na área completa do cliente, avalie uma resposta após ler: Útil ou Não útil → Salvar avaliação. Mostre a confirmação. Não diga que esse voto treinou o modelo imediatamente.
+FALA: “A personalização usa os fatos da própria conta. O feedback fica registrado para uma próxima revisão e execução do treinamento.”
+
+6. TESTES AUTOMATIZADOS — DEPOIS DA OPERAÇÃO MANUAL
+TELA: IntelliJ → pasta cypress/e2e. Mostre os arquivos e os títulos com RF/RN/RNF. Abra o PPT na lista de cenários correspondente.
+FALA: “Os scripts usam Cypress e operam o navegador. Vou executar os cenários na ordem apresentada e mostrar o resultado de cada suíte. As bases de testes de vendas e gráfico são separadas da base da demonstração.”
+Leia uma frase de objetivo por cenário, conforme o anexo deste roteiro, quando seu título aparecer. Não basta narrar apenas o total da suíte.
+
+Terminal 1: mantenha o sistema principal 8080. NÃO interrompa esse terminal.
+Terminal 2, na pasta ecommerce-livros:
+.\scripts\iniciar-clientes.ps1 -Testes -Reservas
+Aguarde Started. Essa instância é a de testes 8081.
+
+Terminal 3, na mesma pasta, execute o bloco abaixo. Ele pausa entre as suítes para você mostrar o resultado e narrar a próxima:
+
+Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+$suitesVideo=@('clientes','pedidos','pagamento','entregas','reservas','trocas')
+foreach($suiteVideo in $suitesVideo){
+    npx.cmd cypress run --headed --browser electron --spec "cypress/e2e/$suiteVideo.cy.js" --config video=false,viewportWidth=1100,viewportHeight=700
+    Read-Host 'Mostre o resultado. Pressione Enter para a próxima suíte'
+}
+
+video=false desativa só a gravação interna do Cypress. O SEU gravador de tela continua ligado.
+Clientes 46; pedidos 15; pagamento 9; entregas 7; reservas 10; trocas 12. Mostre a saída verdadeira de cada execução; se falhar, explique sem cortar.
+Depois dos seis arquivos, interrompa APENAS o servidor de testes 8081 com Ctrl+C, liberando recursos. Mantenha o 8080.
+
+No Terminal 3, execute o gráfico com navegador visível:
+.\scripts\testar-grafico.ps1 -Visivel
+Esse comando prepara um PostgreSQL próprio, executa 12 casos e encerra a instância de testes ao final. Mostre os resultados.
+
+Depois execute os oito testes da IA, agora na base principal e com o modelo real:
+.\scripts\testar-chatbot.ps1 -Navegador electron -Visivel
+Digite a senha do PostgreSQL apenas no terminal, sem narrá-la. O script não recebe a senha do administrador pessoal; usa as contas acadêmicas do chat.
+Essa suíte registra mensagens e avaliações técnicas nas contas acadêmicas. Não é um novo treinamento.
+
+7. EXPLICAÇÃO DO CÓDIGO — SOMENTE DEPOIS DOS TESTES
+Amplie a fonte do editor. Percorra código e tabelas; não apenas mostre nomes de arquivos.
+
+7.1 VENDA — TELA → CONTROLLER → SERVIÇO → BANCO → RETORNO
+Abra checkout.html e CompraController.java.
+FALA: O Spring cria os controllers e serviços e injeta as dependências pelos construtores. Os repositories são contratos cuja implementação é fornecida pelo Spring Data; não instanciamos uma interface manualmente.
+FALA: “O checkout usa formulários HTTP POST. Os itens entram por /carrinho/adicionar, o endereço por /checkout/endereco, os cartões por /checkout/cartao e os cupons por /checkout/cupons. O estado é recuperado no servidor a partir da sessão.”
+Mostre POST /checkout/finalizar e o método finalizar.
+FALA: “A finalização não recebe um JSON com a compra inteira. O controller recupera o identificador do carrinho da sessão e chama CompraService.finalizar, passando esse identificador e o ator para auditoria.”
+Abra CompraService.java: subtotal, frete, total, selecionarCupons e finalizar.
+FALA: “O serviço centraliza as regras, para que elas também valham quando alguém envia uma requisição diretamente. Ele calcula produtos e frete, aplica os cupons, confere a soma dos cartões e verifica disponibilidade.”
+Mostre a validação por cartão: mínimo de R$10; exceção somente quando os cupons deixam saldo total positivo abaixo de R$10. Retirar essa regra aceitaria o pagamento de R$9 que mostrei antes.
+Mostre ReservaCarrinhoService e o controle de estoque: a reserva bloqueia disponibilidade; a aprovação confirma a baixa física.
+Mostre a exceção e o handler do CompraController que devolve a mensagem ao formulário.
+Abra PedidoCompra, ItemPedido, PagamentoPedido e os repositories.
+FALA: “JPA e Hibernate usam os mapeamentos das entidades. Os relacionamentos associam pedido, itens, pagamentos e cupons. As transações mantêm as alterações consistentes.”
+Mostre no banco pedido_compra, item_pedido, pagamento_pedido, uso_cupom, cupom e livro. Use SELECTs de leitura, sem editar os dados durante a explicação.
+Abra PagamentoService.validar.
+FALA: “Criar o pedido não baixa o estoque físico. A validação aprova ou reprova o conjunto do pagamento e controla a baixa única. A operadora é injetada pelo Spring; neste perfil usamos a implementação simulada.”
+Volte ao controller: redirect:/pedido/ + ID, GET /pedido/{pedidoId} e o template pedido.html.
+FALA: “O banco gera o identificador, o controller redireciona para esse pedido e o template mostra o número ao cliente. Sem persistência não haveria histórico; sem as validações, o sistema poderia aceitar totais incorretos ou vender sem saldo.”
+
+7.2 GRÁFICO — FILTROS → SQL → SVG
+Abra admin-grafico.html, historico-vendas.js, AdminGraficoController, HistoricoVendasService e HistoricoVendasRepository.
+FALA: “O JavaScript envia início, fim e categorias por GET /admin/grafico/dados. O controller recebe esses parâmetros; o serviço valida o intervalo e prepara os meses e as séries.”
+Mostre o SQL: WHERE status ENTREGUE, limites das datas, categorias, GROUP BY ano/mês/categoria e SUM(quantidade * preco_unitario).
+FALA: “São usados o preço e a categoria preservados no item da venda. O fim é tratado como o início do dia seguinte, para incluir todo o último dia. Os parâmetros são vinculados à consulta.”
+FALA: “A soma aqui é dos produtos; não é lucro, não inclui o frete e não é recalculada a partir do preço atual do catálogo. O serviço preenche os meses sem vendas com zero.”
+Mostre a resposta JSON e o desenho no JavaScript.
+FALA: “O gráfico é desenhado em SVG pelo próprio JavaScript, com linhas, cores e legenda. Não usamos Chart.js nesta implementação.”
+
+7.3 IA — INTEGRAÇÃO, TREINAMENTO E CATÁLOGO
+Abra catalogo-chat.js → CatalogoChatController.mensagem → ChatbotService e ChatbotDadosService → IaLocalOllama.gerar e consultarModelo.
+FALA: “A interface envia JSON com a pergunta. O servidor identifica o cliente pela sessão; visitantes recebem somente contexto público. Compras e preferências vêm da própria conta no PostgreSQL.”
+Mostre o POST /api/chat ao Ollama, modelo, mensagens, stream=false e esquema estruturado.
+FALA: “Usamos Qwen2.5 1.5B Instruct, ajustado com LoRA no Kaggle e importado no Ollama como livraria-hf-v1. A resposta vem do modelo local, sem API paga nem resposta simulada nesta demonstração.”
+Mostre PoliticaCatalogoChat e RespostaAncoradaChat.
+FALA: “A primeira etapa classifica o pedido contra o catálogo completo. Pedidos fora do escopo ou ausentes recebem recusa. Consultas objetivas de autor e categoria são conferidas com o catálogo. Respostas antigas não podem decidir se um pedido novo é válido.”
+FALA: “Só depois ocorre a geração permitida. Nas recomendações estruturadas, o código aceita apenas IDs de livros candidatos e apresenta os fatos cadastrados, como título, autor, sinopse e compras do cliente. A busca não pode devolver IDs inventados.”
+Mostre a evidência verdadeira do treinamento, sem executar novo treino: relatorio-treinamento.json, treino-revisado.jsonl, dados-origem.json, respostas-antes.json, respostas-depois.json e adaptador.
+FALA: “O ajuste foi supervisionado com LoRA, em GPU Tesla T4 do Kaggle, por três épocas. Foram 214 exemplos derivados do catálogo, vendas, preferências e duas avaliações negativas revisadas; isso não significa 214 vendas nem 214 avaliações humanas. O relatório registra que os adaptadores mudaram.”
+FALA: “O treinamento e o contexto atual são complementares. O ajuste modifica parâmetros; a consulta ao banco informa os fatos atuais. Para incorporar novos dados, é necessário exportar, revisar, executar outro ajuste e ativar a nova versão após validar. Um voto no chat não altera os pesos imediatamente.”
+Explique o método e seus parâmetros. Não anuncie que a loss é percentual de acerto nem que os testes garantem qualquer pergunta possível.
+
+8. ENCERRAMENTO
+TELA: resultado final ou slide de conclusão.
+FALA: “Demonstrei o cadastro, as duas compras com troca e cupom, o gráfico, o chat, os testes automatizados e o caminho dos dados no código. Os artefatos da entrega incluem os documentos, código, scripts do banco e instruções de ambiente.”
+Só diga que os artefatos estão atualizados e publicados depois de efetivamente conferir os arquivos e os links de acesso.
+
+ANEXO — FALAS INDIVIDUAIS DOS CENÁRIOS AUTOMATIZADOS
+Use a lista para alinhar o PPT e narrar cada caso quando aparecer no Cypress. Os IDs constam do título real do teste. Não leia resultados históricos como se fossem os da gravação.
+
+clientes.cy.js
+01. Cenário: RF0021/RF0022/RF0023/RF0024/RNF0035: cadastrar, consultar, alterar e inativar preservando código e dados
+    Fala/objetivo: Neste cenário, verifico: cadastrar, consultar, alterar e inativar preservando código e dados.
+02. Cenário: RF0024: filtros isolados e combinados por pessoa, endereço, código e status
+    Fala/objetivo: Neste cenário, verifico: filtros isolados e combinados por pessoa, endereço, código e status.
+03. Cenário: Cadastro: tipo de telefone e endereços adicionais são facultativos
+    Fala/objetivo: Neste cenário, verifico: tipo de telefone e endereços adicionais são facultativos.
+04. Cenário: Cadastro: trocar estado atualiza cidades e limpa a seleção anterior
+    Fala/objetivo: Neste cenário, verifico: trocar estado atualiza cidades e limpa a seleção anterior.
+05. Cenário: Cadastro: adicional marcado vazio é rejeitado e desmarcado permite cadastrar
+    Fala/objetivo: Neste cenário, verifico: adicional marcado vazio é rejeitado e desmarcado permite cadastrar.
+06. Cenário: RN0026/RN0023: impede cadastro sem nome
+    Fala/objetivo: O cadastro sem nome deve ser impedido.
+07. Cenário: RN0026/RN0023: impede cadastro sem genero
+    Fala/objetivo: O cadastro sem genero deve ser impedido.
+08. Cenário: RN0026/RN0023: impede cadastro sem dataNascimento
+    Fala/objetivo: O cadastro sem dataNascimento deve ser impedido.
+09. Cenário: RN0026/RN0023: impede cadastro sem cpf
+    Fala/objetivo: O cadastro sem cpf deve ser impedido.
+10. Cenário: RN0026/RN0023: impede cadastro sem email
+    Fala/objetivo: O cadastro sem email deve ser impedido.
+11. Cenário: RN0026/RN0023: impede cadastro sem ddd
+    Fala/objetivo: O cadastro sem ddd deve ser impedido.
+12. Cenário: RN0026/RN0023: impede cadastro sem telefone
+    Fala/objetivo: O cadastro sem telefone deve ser impedido.
+13. Cenário: RN0026/RN0023: impede cadastro sem endereco.tipoResidencia
+    Fala/objetivo: O cadastro sem endereco.tipoResidencia deve ser impedido.
+14. Cenário: RN0026/RN0023: impede cadastro sem endereco.tipoLogradouro
+    Fala/objetivo: O cadastro sem endereco.tipoLogradouro deve ser impedido.
+15. Cenário: RN0026/RN0023: impede cadastro sem endereco.logradouro
+    Fala/objetivo: O cadastro sem endereco.logradouro deve ser impedido.
+16. Cenário: RN0026/RN0023: impede cadastro sem endereco.numero
+    Fala/objetivo: O cadastro sem endereco.numero deve ser impedido.
+17. Cenário: RN0026/RN0023: impede cadastro sem endereco.bairro
+    Fala/objetivo: O cadastro sem endereco.bairro deve ser impedido.
+18. Cenário: RN0026/RN0023: impede cadastro sem endereco.cep
+    Fala/objetivo: O cadastro sem endereco.cep deve ser impedido.
+19. Cenário: RN0026/RN0023: impede cadastro sem endereco.cidade
+    Fala/objetivo: O cadastro sem endereco.cidade deve ser impedido.
+20. Cenário: RN0026/RN0023: impede cadastro sem endereco.estado
+    Fala/objetivo: O cadastro sem endereco.estado deve ser impedido.
+21. Cenário: RN0026/RN0023: impede cadastro sem endereco.pais
+    Fala/objetivo: O cadastro sem endereco.pais deve ser impedido.
+22. Cenário: RN0026/RN0023: rejeita formato inválido em cpf
+    Fala/objetivo: Neste cenário, verifico: rejeita formato inválido em cpf.
+23. Cenário: RN0026/RN0023: rejeita formato inválido em email
+    Fala/objetivo: Neste cenário, verifico: rejeita formato inválido em email.
+24. Cenário: RN0026/RN0023: rejeita formato inválido em ddd
+    Fala/objetivo: Neste cenário, verifico: rejeita formato inválido em ddd.
+25. Cenário: RN0026/RN0023: rejeita formato inválido em telefone
+    Fala/objetivo: Neste cenário, verifico: rejeita formato inválido em telefone.
+26. Cenário: RN0026/RN0023: rejeita formato inválido em dataNascimento
+    Fala/objetivo: Neste cenário, verifico: rejeita formato inválido em dataNascimento.
+27. Cenário: RN0026/RN0023: rejeita formato inválido em endereco.cep
+    Fala/objetivo: Neste cenário, verifico: rejeita formato inválido em endereco.cep.
+28. Cenário: RNF0031: rejeita senha fraca Abc@1
+    Fala/objetivo: A senha que não atende aos critérios deve ser recusada.
+29. Cenário: RNF0031: rejeita senha fraca somente@minuscula
+    Fala/objetivo: A senha que não atende aos critérios deve ser recusada.
+30. Cenário: RNF0031: rejeita senha fraca SOMENTE@MAIUSCULA
+    Fala/objetivo: A senha que não atende aos critérios deve ser recusada.
+31. Cenário: RNF0031: rejeita senha fraca SemEspecial2026
+    Fala/objetivo: A senha que não atende aos critérios deve ser recusada.
+32. Cenário: RNF0032: rejeita confirmação de senha diferente
+    Fala/objetivo: Neste cenário, verifico: rejeita confirmação de senha diferente.
+33. Cenário: RN0021/RN0022/RN0026: exige endereço inicial de cobranca
+    Fala/objetivo: Neste cenário, verifico: exige endereço inicial de cobranca.
+34. Cenário: RN0021/RN0022/RN0026: exige endereço inicial de entrega
+    Fala/objetivo: Neste cenário, verifico: exige endereço inicial de entrega.
+35. Cenário: RN0021/RN0022/RN0026: exige endereço inicial de residencial
+    Fala/objetivo: Neste cenário, verifico: exige endereço inicial de residencial.
+36. Cenário: RF0021: não permite CPF ou e-mail duplicado
+    Fala/objetivo: Neste cenário, verifico: não permite CPF ou e-mail duplicado.
+37. Cenário: RF0022: alteração inválida não modifica o cadastro persistido
+    Fala/objetivo: Neste cenário, verifico: alteração inválida não modifica o cadastro persistido.
+38. Cenário: RF0026/RNF0034/RN0021-RN0023: adiciona e altera endereço isoladamente e mantém finalidades obrigatórias
+    Fala/objetivo: Neste cenário, verifico: adiciona e altera endereço isoladamente e mantém finalidades obrigatórias.
+39. Cenário: RN0021/RN0022: impede retirar a última finalidade de cobrança/entrega
+    Fala/objetivo: Neste cenário, verifico: impede retirar a última finalidade de cobrança/entrega.
+40. Cenário: RF0027/RN0024/RN0025: cadastra múltiplos cartões e define exatamente um preferencial
+    Fala/objetivo: Neste cenário, verifico: cadastra múltiplos cartões e define exatamente um preferencial.
+41. Cenário: RN0024/RN0025: rejeita cartão incompleto, CVV inválido e bandeira não cadastrada
+    Fala/objetivo: Neste cenário, verifico: rejeita cartão incompleto, CVV inválido e bandeira não cadastrada.
+42. Cenário: RF0028/RNF0031-RNF0033: troca somente senha e rejeita senha atual incorreta
+    Fala/objetivo: Neste cenário, verifico: troca somente senha e rejeita senha atual incorreta.
+43. Cenário: RF0025/RN0027: consulta transações e ranking de cliente sem compras
+    Fala/objetivo: Neste cenário, verifico: consulta transações e ranking de cliente sem compras.
+44. Cenário: RF0025/RN0027: lista compras aprovadas e reprovadas, mas ranking conta só efetivadas
+    Fala/objetivo: Neste cenário, verifico: lista compras aprovadas e reprovadas, mas ranking conta só efetivadas.
+45. Cenário: RNF0011: consulta filtrada responde em até 1 segundo no ambiente de teste aquecido
+    Fala/objetivo: Neste cenário, verifico: consulta filtrada responde em até 1 segundo no ambiente de teste aquecido.
+46. Cenário: RNF0012: registra alterações com antes/depois, data e responsável sem expor senha
+    Fala/objetivo: Neste cenário, verifico: registra alterações com antes/depois, data e responsável sem expor senha.
+
+pedidos.cy.js
+01. Cenário: RF0031/RF0032/RN0031: inclui mais de um livro, edita quantidade, remove e rejeita estoque insuficiente
+    Fala/objetivo: Neste cenário, verifico: inclui mais de um livro, edita quantidade, remove e rejeita estoque insuficiente.
+02. Cenário: RF0033-RF0038: compra com endereço e cartão do perfil fica EM PROCESSAMENTO e estoque é preservado
+    Fala/objetivo: Neste cenário, verifico: compra com endereço e cartão do perfil fica EM PROCESSAMENTO e estoque é preservado.
+03. Cenário: RF0035/RF0036/RN0023-RN0025: compra com novo endereço e cartão incorporados ao perfil
+    Fala/objetivo: Neste cenário, verifico: compra com novo endereço e cartão incorporados ao perfil.
+04. Cenário: RF0035/RF0036: novo endereço e cartão podem ser usados sem incorporá-los ao perfil
+    Fala/objetivo: Neste cenário, verifico: novo endereço e cartão podem ser usados sem incorporá-los ao perfil.
+05. Cenário: RN0034/RF0036: paga com dois cartões, cada um acima de R$ 10,00
+    Fala/objetivo: Neste cenário, verifico: paga com dois cartões, cada um acima de R$ 10,00.
+06. Cenário: RF0034: recalcula o frete ao alterar itens e endereço de entrega
+    Fala/objetivo: Neste cenário, verifico: recalcula o frete ao alterar itens e endereço de entrega.
+07. Cenário: RN0035/RF0037: usa cupom de troca integral e paga R$ 5,00 no cartão
+    Fala/objetivo: Neste cenário, verifico: usa cupom de troca integral e paga R$ 5,00 no cartão.
+08. Cenário: RN0033/RN0035/RF0037: combina um promocional, cupom de troca e cartão pelo saldo exato
+    Fala/objetivo: Neste cenário, verifico: combina um promocional, cupom de troca e cartão pelo saldo exato.
+09. Cenário: RN0036/RF0038: cupons acima do total emitem cupom de troca pela diferença
+    Fala/objetivo: Neste cenário, verifico: cupons acima do total emitem cupom de troca pela diferença.
+10. Cenário: RN0033/RN0036: rejeita dois promocionais e cupons desnecessários
+    Fala/objetivo: Neste cenário, verifico: rejeita dois promocionais e cupons desnecessários.
+11. Cenário: RF0037: cupom de troca utilizado não pode pagar outro pedido
+    Fala/objetivo: Neste cenário, verifico: cupom de troca utilizado não pode pagar outro pedido.
+12. Cenário: RN0034/RN0035: rejeita cartão abaixo de dez sem cupom e pagamento que não fecha o total
+    Fala/objetivo: Neste cenário, verifico: rejeita cartão abaixo de dez sem cupom e pagamento que não fecha o total.
+13. Cenário: RN0023/RN0024/RN0025: rejeita endereço e cartão incompletos e bandeira não cadastrada
+    Fala/objetivo: Neste cenário, verifico: rejeita endereço e cartão incompletos e bandeira não cadastrada.
+14. Cenário: RNF0012: registra pedido, responsável, data e dados anteriores/posteriores sem cartão completo
+    Fala/objetivo: Neste cenário, verifico: registra pedido, responsável, data e dados anteriores/posteriores sem cartão completo.
+15. Cenário: RNF0011: consulta ao catálogo aquecido responde em até um segundo
+    Fala/objetivo: Neste cenário, verifico: consulta ao catálogo aquecido responde em até um segundo.
+
+pagamento.cy.js
+01. Cenário: RN0037/RN0038/RF0053/RN0028/RNF0012: aprovação baixa quantidades exatas uma única vez e registra auditoria
+    Fala/objetivo: Neste cenário, verifico: aprovação baixa quantidades exatas uma única vez e registra auditoria.
+02. Cenário: RN0037/RN0038/RF0053: cartão recusado reprova o pedido e preserva todo o estoque
+    Fala/objetivo: Neste cenário, verifico: cartão recusado reprova o pedido e preserva todo o estoque.
+03. Cenário: RN0037/RN0038/RN0034/RF0053: dois cartões com uma recusa não produzem aprovação ou baixa parcial
+    Fala/objetivo: Neste cenário, verifico: dois cartões com uma recusa não produzem aprovação ou baixa parcial.
+04. Cenário: RN0037/RN0038/RN0034/RF0053: dois cartões autorizados aprovam a compra e baixam os dois livros
+    Fala/objetivo: Neste cenário, verifico: dois cartões autorizados aprovam a compra e baixam os dois livros.
+05. Cenário: Entrega final/RN0037/RN0038/RF0053: três cartões distintos e cupom aprovam sem duplicar baixa
+    Fala/objetivo: Neste cenário, verifico: três cartões distintos e cupom aprovam sem duplicar baixa.
+06. Cenário: Entrega final/RN0034/RN0035: recusa cartão de nove com cupom e permite corrigir os três valores
+    Fala/objetivo: Neste cenário, verifico: recusa cartão de nove com cupom e permite corrigir os três valores.
+07. Cenário: RN0037/RN0038/RF0053: indisponibilidade da operadora mantém EM PROCESSAMENTO e não baixa estoque
+    Fala/objetivo: Neste cenário, verifico: indisponibilidade da operadora mantém EM PROCESSAMENTO e não baixa estoque.
+08. Cenário: RN0035/RN0037/RN0038/RF0053: cupom integral e cartão de cinco reais podem aprovar e baixar estoque
+    Fala/objetivo: Neste cenário, verifico: cupom integral e cartão de cinco reais podem aprovar e baixar estoque.
+09. Cenário: RN0036/RN0037/RN0038/RF0053: compra só com cupom libera o crédito da diferença após a aprovação
+    Fala/objetivo: Neste cenário, verifico: compra só com cupom libera o crédito da diferença após a aprovação.
+
+entregas.cy.js
+01. Cenário: RF0039/RN0039/RF0040/RN0040/RNF0012: despacha e confirma entrega com histórico, datas e estoque preservados
+    Fala/objetivo: Neste cenário, verifico: despacha e confirma entrega com histórico, datas e estoque preservados.
+02. Cenário: RF0039/RF0040: chamadas sem administrador autenticado retornam 403 e não mudam o pedido
+    Fala/objetivo: Neste cenário, verifico: chamadas sem administrador autenticado retornam 403 e não mudam o pedido.
+03. Cenário: RF0039/RF0040: senha administrativa inválida não libera os comandos de despacho e entrega
+    Fala/objetivo: Neste cenário, verifico: senha administrativa inválida não libera os comandos de despacho e entrega.
+04. Cenário: RF0039/RF0040: token ausente ou incorreto retorna 403 mesmo com administrador autenticado
+    Fala/objetivo: Neste cenário, verifico: token ausente ou incorreto retorna 403 mesmo com administrador autenticado.
+05. Cenário: RF0039/RN0039/RF0040/RN0040: rejeita entrega antecipada e despacho de pedido reprovado
+    Fala/objetivo: Neste cenário, verifico: rejeita entrega antecipada e despacho de pedido reprovado.
+06. Cenário: RF0039/RF0040/RNF0012: reenvios e despacho atrasado preservam o estado final, as datas e um log por mudança
+    Fala/objetivo: Neste cenário, verifico: reenvios e despacho atrasado preservam o estado final, as datas e um log por mudança.
+07. Cenário: RF0039/RF0040: pedido inexistente apresenta mensagem e preserva os pedidos e estoques existentes
+    Fala/objetivo: Neste cenário, verifico: pedido inexistente apresenta mensagem e preserva os pedidos e estoques existentes.
+
+reservas.cy.js
+01. Cenário: RN0031/RN0044: bloqueia unidades entre duas sessões e rejeita quantidade superior ao saldo livre
+    Fala/objetivo: Neste cenário, verifico: bloqueia unidades entre duas sessões e rejeita quantidade superior ao saldo livre.
+02. Cenário: RF0031/RF0032/RN0044: diminuir quantidade e remover item liberam apenas a reserva, sem alterar o físico
+    Fala/objetivo: Neste cenário, verifico: diminuir quantidade e remover item liberam apenas a reserva, sem alterar o físico.
+03. Cenário: RN0044: somente a última adição renova o prazo de todos os itens; editar e navegar não renovam
+    Fala/objetivo: Neste cenário, verifico: somente a última adição renova o prazo de todos os itens; editar e navegar não renovam.
+04. Cenário: RNF0042/RN0044: avisa exatamente cinco minutos antes do vencimento e mantém os itens ativos
+    Fala/objetivo: Neste cenário, verifico: avisa exatamente cinco minutos antes do vencimento e mantém os itens ativos.
+05. Cenário: RN0045: na fronteira de trinta minutos remove todas as unidades, mantém a listagem e bloqueia a compra
+    Fala/objetivo: Neste cenário, verifico: na fronteira de trinta minutos remove todas as unidades, mantém a listagem e bloqueia a compra.
+06. Cenário: RN0044/RN0045: readicionar um livro retirado cria nova reserva e volta a permitir a compra
+    Fala/objetivo: Neste cenário, verifico: readicionar um livro retirado cria nova reserva e volta a permitir a compra.
+07. Cenário: RN0045: outra sessão recupera o saldo expirado sem depender de o dono voltar ao carrinho
+    Fala/objetivo: Neste cenário, verifico: outra sessão recupera o saldo expirado sem depender de o dono voltar ao carrinho.
+08. Cenário: RN0044/RN0045/RF0053: pedido pendente conserva o prazo e a aprovação converte a reserva em uma única baixa
+    Fala/objetivo: Neste cenário, verifico: pedido pendente conserva o prazo e a aprovação converte a reserva em uma única baixa.
+09. Cenário: RN0028/RN0038/RN0044: reprovação libera bloqueios e cupom próprio uma única vez, mantendo todo o estoque
+    Fala/objetivo: Neste cenário, verifico: reprovação libera bloqueios e cupom próprio uma única vez, mantendo todo o estoque.
+10. Cenário: RN0045/RN0036/RF0038: expiração de pedido pendente preserva o snapshot, impede aprovação e devolve só o cupom original
+    Fala/objetivo: Neste cenário, verifico: expiração de pedido pendente preserva o snapshot, impede aprovação e devolve só o cupom original.
+
+trocas.cy.js
+01. Cenário: RF0041/RF0042/RF0044/RF0045/RF0054/RN0043/RN0046/RNF0012: troca parcial autoriza, notifica, recebe e gera cupom de doze reais
+    Fala/objetivo: Neste cenário, verifico: troca parcial autoriza, notifica, recebe e gera cupom de doze reais.
+02. Cenário: RF0041-RF0045/RN0041/RN0043: troca total acompanha os dois itens e emite cupons separados sem incluir frete
+    Fala/objetivo: Neste cenário, verifico: troca total acompanha os dois itens e emite cupons separados sem incluir frete.
+03. Cenário: RF0044/RF0045/RN0042: recebe diretamente EM TROCA sem reentrada e ainda emite o cupom devido
+    Fala/objetivo: Neste cenário, verifico: recebe diretamente EM TROCA sem reentrada e ainda emite o cupom devido.
+04. Cenário: RN0041/RN0043/RF0054: solicitações parciais acumuladas respeitam o saldo e decisões de reentrada independentes
+    Fala/objetivo: Neste cenário, verifico: solicitações parciais acumuladas respeitam o saldo e decisões de reentrada independentes.
+05. Cenário: RF0041/RN0041: rejeita seleção vazia e quantidade superior à vendida também no servidor
+    Fala/objetivo: Neste cenário, verifico: rejeita seleção vazia e quantidade superior à vendida também no servidor.
+06. Cenário: RF0041/RN0043: reenviar a mesma chave não duplica solicitação, unidades ou crédito
+    Fala/objetivo: Neste cenário, verifico: reenviar a mesma chave não duplica solicitação, unidades ou crédito.
+07. Cenário: RF0041/RN0041: pedidos em processamento, aprovados ou em transporte não aceitam solicitação
+    Fala/objetivo: Neste cenário, verifico: pedidos em processamento, aprovados ou em transporte não aceitam solicitação.
+08. Cenário: RF0041/RN0041: pedido reprovado preserva estoque e não permite trocar itens
+    Fala/objetivo: Neste cenário, verifico: pedido reprovado preserva estoque e não permite trocar itens.
+09. Cenário: RF0042/RF0044: consulta administrativa, autorização e recebimento exigem sessão e token válidos
+    Fala/objetivo: Neste cenário, verifico: consulta administrativa, autorização e recebimento exigem sessão e token válidos.
+10. Cenário: RF0044/RF0045/RF0054/RN0046: exige decisão de estoque e não duplica cupom, reentrada ou notificação no reenvio
+    Fala/objetivo: Neste cenário, verifico: exige decisão de estoque e não duplica cupom, reentrada ou notificação no reenvio.
+11. Cenário: RF0045/RF0037/RN0037: cupom recebido paga outra compra e não pode ser utilizado duas vezes
+    Fala/objetivo: Neste cenário, verifico: cupom recebido paga outra compra e não pode ser utilizado duas vezes.
+12. Cenário: RF0041/RN0041/RF0045: outro cliente não acessa a solicitação do dono nem usa seu cupom
+    Fala/objetivo: Neste cenário, verifico: outro cliente não acessa a solicitação do dono nem usa seu cupom.
+
+grafico.cy.js
+01. Cenário: RF0055 cenário 1: uma categoria coincide com a soma SQL das vendas ENTREGUE
+    Fala/objetivo: Neste cenário, verifico: uma categoria coincide com a soma SQL das vendas ENTREGUE.
+02. Cenário: RF0055 cenário 2: compara três categorias e preenche meses sem vendas com zero
+    Fala/objetivo: Neste cenário, verifico: compara três categorias e preenche meses sem vendas com zero.
+03. Cenário: RNF0043 cenário 3: gráfico de linhas com eixos mês/ano e reais e legenda de cores distintas
+    Fala/objetivo: Neste cenário, verifico: gráfico de linhas com eixos mês/ano e reais e legenda de cores distintas.
+04. Cenário: RF0055 cenário 4: alterar início e fim atualiza o resultado sem valores antigos
+    Fala/objetivo: Neste cenário, verifico: alterar início e fim atualiza o resultado sem valores antigos.
+05. Cenário: RF0055 cenário 5: EM PROCESSAMENTO APROVADA REPROVADA e EM TRANSPORTE não contam
+    Fala/objetivo: Neste cenário, verifico: eM PROCESSAMENTO APROVADA REPROVADA e EM TRANSPORTE não contam.
+06. Cenário: RF0055 cenário 6: confirmação real da entrega aparece na consulta seguinte
+    Fala/objetivo: Neste cenário, verifico: confirmação real da entrega aparece na consulta seguinte.
+07. Cenário: RF0055 cenário 7: administrador autorizado e acesso anônimo ou contexto de cliente negado
+    Fala/objetivo: Neste cenário, verifico: administrador autorizado e acesso anônimo ou contexto de cliente negado.
+08. Cenário: RNF0011 cenário 8: dez consultas reais respondem e renderizam em até um segundo
+    Fala/objetivo: Neste cenário, verifico: dez consultas reais respondem e renderizam em até um segundo.
+09. Cenário: RF0055 validações: rejeita período invertido e categorias ausentes sem mostrar gráfico antigo
+    Fala/objetivo: Neste cenário, verifico: rejeita período invertido e categorias ausentes sem mostrar gráfico antigo.
+10. Cenário: RF0055 limites: inclui o último instante do fim e exclui vendas fora do intervalo
+    Fala/objetivo: Neste cenário, verifico: inclui o último instante do fim e exclui vendas fora do intervalo.
+11. Cenário: RF0055 ausência de vendas: período vazio apresenta zero e mensagem adequada
+    Fala/objetivo: Neste cenário, verifico: período vazio apresenta zero e mensagem adequada.
+
+periodo-final.cy.js
+01. Cenário: consulta de 10/11/2025 a 15/03/2026 apresenta cinco meses e valores de vendas
+    Fala/objetivo: Neste cenário, verifico: consulta de 10/11/2025 a 15/03/2026 apresenta cinco meses e valores de vendas.
+
+chatbot.cy.js
+01. Cenário: 1. Confere massa real e registra o modelo ajustado usado na geração
+    Fala/objetivo: Neste cenário, verifico: 1. Confere massa real e registra o modelo ajustado usado na geração.
+02. Cenário: 2. Personaliza usando preferências e reconhece a compra de Ana
+    Fala/objetivo: Neste cenário, verifico: 2. Personaliza usando preferências e reconhece a compra de Ana.
+03. Cenário: 3. Produz recomendação diferente para Bruno com histórico de Literatura
+    Fala/objetivo: Neste cenário, verifico: 3. Produz recomendação diferente para Bruno com histórico de Literatura.
+04. Cenário: 4. Ajuda a buscar livros de uma categoria sem misturar outras
+    Fala/objetivo: Neste cenário, verifico: 4. Ajuda a buscar livros de uma categoria sem misturar outras.
+05. Cenário: 5. Responde dúvida livre sobre o tema de um livro
+    Fala/objetivo: Neste cenário, verifico: 5. Responde dúvida livre sobre o tema de um livro.
+06. Cenário: 6. Sugere conteúdo relevante no próprio chat
+    Fala/objetivo: Neste cenário, verifico: 6. Sugere conteúdo relevante no próprio chat.
+07. Cenário: 7. Persiste avaliações útil e não útil na mesma resposta
+    Fala/objetivo: Neste cenário, verifico: 7. Persiste avaliações útil e não útil na mesma resposta.
+08. Cenário: 8. Protege a área pessoal e impede alteração de feedback de outro cliente
+    Fala/objetivo: Neste cenário, verifico: 8. Protege a área pessoal e impede alteração de feedback de outro cliente.

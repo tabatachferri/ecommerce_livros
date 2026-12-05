@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><body>
+<!-- Intervenção RN0044/RNF0042: o prazo parametrizado, o tempo restante e os avisos aparecem no carrinho e no checkout. -->
+<section th:fragment="reserva" class="resumo-compra" data-reserva th:attr="data-assinatura=${assinaturaReserva},data-segundos=${segundosReserva},data-pedido=${pedido != null ? pedido.id : null}">
+    <h2>Reserva dos itens</h2>
+    <p>Prazo configurado: <strong th:text="${prazoReservaMinutos}"></strong> minutos após a última inclusão.</p>
+    <p th:if="${carrinho.bloqueioAte != null}">Vencimento: <span data-cy="prazo-reserva" th:attr="data-vencimento=${carrinho.bloqueioAte}" th:text="${#temporals.format(carrinho.bloqueioAte, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+    <p>Tempo restante: <strong data-cy="tempo-reserva" role="timer" aria-label="Tempo restante da reserva" th:text="${segundosReserva + ' segundos'}"></strong></p>
+    <p data-cy="aviso-reserva" role="alert" th:attr="hidden=${carrinho.avisoReserva == null or carrinho.avisoReserva.isBlank() ? 'hidden' : null}" th:text="${carrinho.avisoReserva}"></p>
+    <script src="/reserva-carrinho.js" defer></script>
+</section>
+</body></html>

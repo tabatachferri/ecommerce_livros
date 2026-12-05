@@ -1,0 +1,18 @@
+{
+  "scripts": {
+    "test:e2e": "cypress run --browser electron --spec cypress/e2e/clientes.cy.js,cypress/e2e/entregas.cy.js,cypress/e2e/pagamento.cy.js,cypress/e2e/pedidos.cy.js",
+    "test:e2e:completo": "cypress run --browser electron",
+    "test:e2e:abrir": "cypress open",
+    "test:e2e:pedidos": "cypress run --browser electron --spec cypress/e2e/pedidos.cy.js",
+    "test:e2e:pagamento": "cypress run --browser electron --spec cypress/e2e/pagamento.cy.js",
+    "test:e2e:entregas": "cypress run --browser electron --spec cypress/e2e/entregas.cy.js",
+    "test:e2e:reservas": "cypress run --browser electron --spec cypress/e2e/reservas.cy.js",
+    "test:e2e:trocas": "cypress run --browser electron --spec cypress/e2e/trocas.cy.js",
+    "test:e2e:grafico": "cypress run --browser electron --config-file cypress.grafico.config.js",
+    "test:e2e:chatbot:escopo": "cypress run --browser electron --config-file cypress.escopo.config.js",
+    "test:e2e:chatbot": "cypress run --browser electron --config-file cypress.chatbot.config.js"
+  },
+  "devDependencies": {
+    "cypress": "^16.1.0"
+  }
+}

@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Intervenção: dados locais, dependências e evidências regeneráveis fora do versionamento.
+data/
+node_modules/
+bin/
+cypress/videos/
+cypress/screenshots/
+output/testes/
+tmp/

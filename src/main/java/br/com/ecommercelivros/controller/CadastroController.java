@@ -6,8 +6,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class CadastroController {
 
-    @GetMapping("/cadastro")
+    // Intervenção: cadastro validado pertence ao ClienteController; preserva acesso legado.
+    @GetMapping("/cadastro/legado")
     public String cadastro() {
-        return "cadastro";
+        return "redirect:/cadastro";
     }
 }

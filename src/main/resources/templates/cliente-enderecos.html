@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Endereços do cliente | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+</head>
+<body>
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="catalog-nav">
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
+</nav>
+<main class="wrap cliente-area"><h1>Endereços do cliente</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <p th:text="${cliente.nome}"></p>
+    <!-- RF0026/RNF0034: lista e edição isoladas; cada endereço recebe um nome curto. -->
+    <article class="registro" data-cy="endereco" th:each="e : ${enderecos}" th:attr="data-id=${e.id}"><h2
+            th:text="${e.apelido}"></h2>
+        <p th:text="${e.tipoResidencia + ' / ' + e.tipoLogradouro + ' ' + e.logradouro + ', ' + e.numero + ', ' + e.bairro}"></p>
+        <p th:text="${e.cep + ' / ' + e.cidade + ' / ' + e.estado + ' / ' + e.pais}"></p>
+        <p th:text="${e.observacoes}"></p>
+        <p><span th:if="${e.residencial}">Residencial </span><span th:if="${e.cobranca}">Cobrança </span><span
+                th:if="${e.entrega}">Entrega</span></p>
+        <a data-cy="editar-endereco" th:href="@{/clientes/{id}/enderecos(id=${cliente.id},editar=${e.id})}">Editar
+            endereço</a></article>
+    <h2 th:text="${enderecoId == null ? 'Adicionar endereço' : 'Alterar endereço'}"></h2>
+    <form method="post" th:action="@{/clientes/{id}/enderecos(id=${cliente.id})}" th:object="${form}"
+          data-cy="endereco-form">
+        <input th:if="${enderecoId != null}" type="hidden" name="enderecoId" th:value="${enderecoId}">
+        <!-- Intervenção: erros por regra são exibidos sem trocar dados inválidos por página 500. -->
+        <div class="erros" role="alert" data-cy="erros" th:if="${#fields.hasErrors('*')}"><p>Confira os dados
+            informados:</p>
+            <ul>
+                <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}"></li>
+            </ul>
+        </div>
+        <div class="campos-grid">
+            <div class="campo"><label for="apelido">Nome do endereço</label><input id="apelido" type="text"
+                                                                                   th:field="*{apelido}" required
+                                                                                   maxlength="150"></div>
+            <div class="campo"><label for="tipoResidencia">Tipo de residência</label><input id="tipoResidencia"
+                                                                                            type="text"
+                                                                                            th:field="*{tipoResidencia}"
+                                                                                            required maxlength="150">
+            </div>
+            <div class="campo"><label for="tipoLogradouro">Tipo de logradouro</label><input id="tipoLogradouro"
+                                                                                            type="text"
+                                                                                            th:field="*{tipoLogradouro}"
+                                                                                            required maxlength="150">
+            </div>
+            <div class="campo"><label for="logradouro">Logradouro</label><input id="logradouro" type="text"
+                                                                                th:field="*{logradouro}" required
+                                                                                maxlength="150"></div>
+            <div class="campo"><label for="numero">Número</label><input id="numero" type="text" th:field="*{numero}"
+                                                                        required maxlength="150"></div>
+            <div class="campo"><label for="bairro">Bairro</label><input id="bairro" type="text" th:field="*{bairro}"
+                                                                        required maxlength="150"></div>
+            <div class="campo"><label for="cep">CEP</label><input id="cep" type="text" th:field="*{cep}" required
+                                                                  maxlength="150"></div>
+            <div class="campo"><label for="cidade">Cidade</label><input id="cidade" type="text" th:field="*{cidade}"
+                                                                        required maxlength="150"></div>
+            <div class="campo"><label for="estado">Estado</label><input id="estado" type="text" th:field="*{estado}"
+                                                                        required maxlength="150"></div>
+            <div class="campo"><label for="pais">País</label><input id="pais" type="text" th:field="*{pais}" required
+                                                                    maxlength="150"></div>
+            <div class="campo"><label for="observacoes">Observações (opcional)</label><input id="observacoes"
+                                                                                             type="text"
+                                                                                             th:field="*{observacoes}"
+                                                                                             maxlength="150"></div>
+        </div>
+        <div class="finalidades"><label><input type="checkbox"
+                                               th:field="*{residencial}">Residencial</label><label><input
+                type="checkbox" th:field="*{cobranca}">Cobrança</label><label><input type="checkbox"
+                                                                                     th:field="*{entrega}">Entrega</label>
+        </div>
+        <button data-cy="salvar">Salvar endereço</button>
+    </form>
+</main>
+<footer>
+    <div class="wrap">Livraria HF</div>
+</footer>
+</body>
+</html>

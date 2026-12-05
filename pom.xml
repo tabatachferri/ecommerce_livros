@@ -82,6 +82,18 @@
     </dependencies>
     <build>
         <plugins>
+            <!-- Intervenção: inicia o agente de testes com a JVM, evitando o autoanexo bloqueado por pipes no Java 25/Windows. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-javaagent:"${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar"</argLine>
+                    <!-- Intervenção: testes Java avançam Clock e chamam a manutenção diretamente; o agendador real é verificado no Cypress. -->
+                    <systemPropertyVariables>
+                        <livraria.carrinho.agendamento-habilitado>false</livraria.carrinho.agendamento-habilitado>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

@@ -1,0 +1,22 @@
+/* Intervenção: apresentação acessível e responsiva do módulo de clientes. */
+.cliente-area {padding: 36px 0 60px; max-width: 1100px;}
+.cliente-area h1 {font-family: "Fraunces", Georgia, serif; font-size: 36px; margin-bottom: 24px;}
+.cliente-area h2 {font-size: 23px; margin: 18px 0;}
+.cliente-area fieldset {border: 1px solid var(--line, #ccc); margin: 24px 0; padding: 22px;}
+.cliente-area legend {font-size: 22px; font-weight: bold;}
+.campos-grid, .dados-grid {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px 24px;}
+.campo {display:flex; flex-direction:column; gap:6px;}
+.campo input, .campo select {box-sizing:border-box; width:100%; padding:11px; border:1px solid #958a78; border-radius:3px; font-size:16px; background:#fffdf7; color:#28241f;}
+.campo input:focus, .campo select:focus {outline:2px solid #8b6128; outline-offset:2px;}
+.cliente-area button {background:var(--ink,#30271d); color:white; border:0; border-radius:3px; padding:12px 18px; cursor:pointer; font-size:16px; margin:12px 0;}
+.cliente-area .inativar {background:#7a3f35;}
+.acoes {display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:18px 0;}
+.finalidades {display:flex; gap:24px; padding:20px 0; flex-wrap:wrap;}
+.erros {color:#812c24; border-left:4px solid #812c24; padding:8px 20px; margin:20px 0; background:#fff1ef;}
+.sucesso {color:#245434; border-left:4px solid #245434; padding:15px; background:#eff9f1;}
+.cliente-item, .registro {border-top:1px solid var(--line,#ccc); padding:20px 0; overflow-wrap:anywhere;}
+.cliente-item summary {cursor:pointer; display:flex; gap:20px; justify-content:space-between; font-size:18px;}
+.dados-grid dt {font-size:14px; opacity:.75;}.dados-grid dd {margin:5px 0;}
+.cliente-area a {color:var(--ink,#30271d); text-decoration:underline;}
+.cliente-area table {width:100%; border-collapse:collapse;}.cliente-area td,.cliente-area th {border:1px solid #ddd; padding:12px; text-align:left;}
+@media(max-width:700px){.campos-grid,.dados-grid{grid-template-columns:1fr;}.cliente-area{padding:24px 16px;}.cliente-item summary{flex-wrap:wrap;}}

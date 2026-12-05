@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><body>
+<!-- RNF0044: bloco recolhível preserva a pergunta, a resposta e a avaliação persistidas. -->
+<details th:fragment="bloco(interacao, aberto)" class="chat-bloco" data-cy="interacao-chat"
+         th:attr="data-id=${interacao.id}" th:open="${aberto}">
+    <summary>
+        <span class="chat-pergunta-resumo" th:text="${#strings.abbreviate(interacao.pergunta, 115)}"></span>
+        <span class="chat-avaliacao-resumo" th:text="${interacao.util == null ? 'Sem avaliação' : (interacao.util ? 'Útil' : 'Não útil')}"></span>
+    </summary>
+    <div class="chat-conteudo">
+        <p><strong>Você:</strong> <span th:text="${interacao.pergunta}"></span></p>
+        <!-- RNF0044: identifica o modelo que gerou cada resposta para conferência da versão em uso. -->
+        <details class="chat-modelo"><summary>Modelo usado nesta resposta</summary>
+        <small data-cy="modelo-resposta-chat" th:text="${interacao.modelo}"></small></details>
+        <p style="white-space:pre-wrap"><strong>Assistente:</strong> <span data-cy="resposta-chat" th:text="${interacao.resposta}"></span></p>
+        <form method="post" action="/chatbot/feedback" data-cy="feedback-chat">
+            <input type="hidden" name="_csrf" th:value="${chatbotCsrf}">
+            <input type="hidden" name="mensagemId" th:value="${interacao.id}">
+            <fieldset><legend>Esta resposta ajudou?</legend>
+                <label><input type="radio" name="util" value="true" required th:checked="${interacao.util == true}"> Útil</label>
+                <label><input type="radio" name="util" value="false" required th:checked="${interacao.util == false}"> Não útil</label>
+            </fieldset>
+            <label>Sugestão de correção (opcional)<textarea name="correcao" maxlength="2000" rows="2" th:text="${interacao.correcao}"></textarea></label>
+            <button type="submit">Salvar avaliação</button>
+            <span th:if="${interacao.util != null}" data-cy="feedback-registrado">Avaliação registrada.</span>
+        </form>
+    
+    </div>
+</details>
+</body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acesso administrativo | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body>
+<!-- Intervenção RF0039/RF0040: identifica o administrador autorizado a despachar pedidos e confirmar entregas. -->
+<header class="topbar"><div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div></header>
+<main class="wrap cliente-area">
+    <h1>Acesso administrativo</h1>
+    <p>Entre para despachar pedidos aprovados e confirmar entregas.</p>
+    <p th:if="${erroAcesso}" th:text="${erroAcesso}" role="alert" class="erros" data-cy="erro-acesso"></p>
+    <p th:unless="${adminConfigurado}" role="status">O acesso administrativo ainda não foi configurado neste ambiente.</p>
+    <!-- Intervenção: senha não é preenchida novamente; o token liga cada envio à sessão aberta no servidor. -->
+    <form th:if="${adminUsuario == null}" method="post" action="/admin/acesso" data-cy="form-acesso-admin">
+        <input type="hidden" name="_csrf" th:value="${adminCsrf}">
+        <label for="usuario">Usuário administrativo</label>
+        <input id="usuario" name="usuario" autocomplete="username" maxlength="255" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="1024" required>
+        <button type="submit" data-cy="entrar-admin">Entrar</button>
+    </form>
+    <!-- Intervenção: a saída exige token e encerra a sessão que concedeu o perfil administrativo. -->
+    <section th:if="${adminUsuario != null}">
+        <p>Administrador conectado: <strong th:text="${adminUsuario}" data-cy="admin-usuario"></strong></p>
+        <form method="post" action="/admin/sair">
+            <input type="hidden" name="_csrf" th:value="${adminCsrf}">
+            <button type="submit" data-cy="sair-admin">Sair do acesso administrativo</button>
+        </form>
+    </section>
+    <p><a href="/admin/pedidos">Voltar aos pedidos</a> · <a href="/livros">Catálogo</a></p>
+</main>
+</body>
+</html>

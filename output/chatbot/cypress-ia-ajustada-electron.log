@@ -1,0 +1,32 @@
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.1.0                                                                         │
+  │ Browser:        Electron 146 (headless) (deprecated)                                           │
+  │ Node Version:   v24.21.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (chatbot.cy.js)                                                        │
+  │ Searched:       cypress/e2e/chatbot.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  chatbot.cy.js                                                                   (1 of 1)
+
+
+  RNF0044 — chatbot com IA generativa e PostgreSQL
+    1) 1. Confere massa real e registra o modelo ajustado usado na geração
+    √ 2. Personaliza usando preferências e reconhece a compra de Ana (11073ms)
+    √ 3. Produz recomendação diferente para Bruno com histórico de Literatura (10643ms)
+    2) 4. Ajuda a buscar livros de uma categoria sem misturar outras
+    3) 5. Responde dúvida livre sobre o tema de um livro

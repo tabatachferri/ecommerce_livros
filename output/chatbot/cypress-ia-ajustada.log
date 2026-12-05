@@ -1,0 +1,39 @@
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.1.0                                                                         │
+  │ Browser:        Chrome 159 (headless)                                                          │
+  │ Node Version:   v24.21.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (chatbot.cy.js)                                                        │
+  │ Searched:       cypress/e2e/chatbot.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  chatbot.cy.js                                                                   (1 of 1)
+* is not a valid URL
+Error: * is not a valid URL
+    at <embedded>:616:604067
+    at b._handleMessage (<embedded>:616:606400)
+    at q.<anonymous> (<embedded>:616:606039)
+    at q.emit (node:events:509:28)
+    at j.U (<embedded>:616:591217)
+    at j.emit (node:events:509:28)
+    at j.dataMessage (<embedded>:616:570899)
+    at j.getData (<embedded>:616:570081)
+    at j.startLoop (<embedded>:616:566801)
+    at j._write (<embedded>:616:566156)
+    at writeOrBuffer (node:internal/streams/writable:570:12)
+    at _write (node:internal/streams/writable:499:10)
+    at Writable.write (node:internal/streams/writable:508:10)
+    at Socket.W (<embedded>:616:591903)
+    at Socket.emit (node:events:509:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)

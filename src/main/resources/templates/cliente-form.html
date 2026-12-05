@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro e alteração de cliente | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+</head>
+<body>
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="catalog-nav">
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
+</nav>
+<main class="wrap cliente-area"><h1>Cadastro e alteração de cliente</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <!-- Intervenção: formulário comum com destino diferente para cadastro e alteração (RF0021/RF0022). -->
+    <h2 th:text="${edicao ? 'Alterar cliente' : 'Cadastrar cliente'}"></h2>
+    <form method="post" th:action="${edicao ? '/clientes/' + clienteId + '/alterar' : '/clientes/salvar'}"
+          th:object="${form}" data-cy="cliente-form">
+        <!-- Intervenção: erros por regra são exibidos sem trocar dados inválidos por página 500. -->
+        <div class="erros" role="alert" data-cy="erros" th:if="${#fields.hasErrors('*')}"><p>Confira os dados
+            informados:</p>
+            <ul>
+                <li th:each="erro : ${#fields.allErrors()}" th:text="${erro}"></li>
+            </ul>
+        </div>
+        <fieldset>
+            <legend>Dados pessoais</legend>
+            <div class="campos-grid">
+                <div class="campo"><label for="nome">Nome</label><input id="nome" type="text" th:field="*{nome}"
+                                                                        required maxlength="150"></div>
+                <div class="campo"><label for="genero">Gênero</label><!-- Cadastro: opções orientam o preenchimento sem alterar os cadastros existentes. -->
+<select id="genero" th:field="*{genero}" required><option value="">Selecione</option><option value="Feminino">Feminino</option><option value="Masculino">Masculino</option><option value="Não binário">Não binário</option><option value="Outro">Outro</option><option value="Prefiro não informar">Prefiro não informar</option></select></div>
+                <div class="campo"><label for="dataNascimento">Data de nascimento</label><input id="dataNascimento"
+                                                                                                type="date"
+                                                                                                th:field="*{dataNascimento}"
+                                                                                                required
+                                                                                                maxlength="150"></div>
+                <div class="campo"><label for="cpf">CPF</label><input id="cpf" type="text" th:field="*{cpf}" required
+                                                                      maxlength="150"></div>
+                <div class="campo"><label for="email">E-mail</label><input id="email" type="email" th:field="*{email}"
+                                                                           required maxlength="150"></div>
+                <div class="campo"><label for="tipoTelefone">Tipo de telefone (opcional)</label><input id="tipoTelefone"
+                                                                                            type="text"
+                                                                                            th:field="*{tipoTelefone}"
+                                                                                             maxlength="150">
+                </div>
+                <div class="campo"><label for="ddd">DDD</label><input id="ddd" type="text" th:field="*{ddd}" required
+                                                                      maxlength="150"></div>
+                <div class="campo"><label for="telefone">Número do telefone (sem DDD)</label><input id="telefone"
+                                                                                                    type="text"
+                                                                                                    th:field="*{telefone}"
+                                                                                                    required
+                                                                                                    maxlength="150">
+                </div>
+            </div>
+        </fieldset>
+        <!-- RNF0031–RNF0033: senha obrigatória no cadastro, ausente na alteração de dados pessoais. -->
+        <fieldset th:if="${!edicao}">
+            <legend>Senha de acesso</legend>
+            <p>Use pelo menos 8 caracteres, maiúscula, minúscula e caractere especial.</p>
+            <div class="campos-grid">
+                <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" name="senha"
+                                                                          value="" autocomplete="off" required
+                                                                          maxlength="128"></div>
+                <div class="campo"><label for="confirmacaoSenha">Confirmar senha</label><input id="confirmacaoSenha"
+                                                                                               type="password"
+                                                                                               name="confirmacaoSenha"
+                                                                                               value=""
+                                                                                               autocomplete="off"
+                                                                                               required maxlength="128">
+                </div>
+            </div>
+        </fieldset>
+        <!-- RN0021/RN0022/RN0026: o endereço inicial pode atender às três finalidades. -->
+        <fieldset th:if="${!edicao}">
+            <legend>Endereço inicial</legend>
+            <p>Este endereço será usado para residência, cobrança e entrega. Se desejar, cadastre endereços diferentes abaixo.</p>
+            <div class="campos-grid">
+                <!-- Cadastro: identificação do endereço gerada automaticamente no servidor. -->
+                <div class="campo"><label for="endereco.tipoResidencia">Tipo de residência</label><!-- Cadastro: opções orientam o preenchimento sem alterar os cadastros existentes. -->
+<select id="endereco.tipoResidencia" th:field="*{endereco.tipoResidencia}" required><option value="">Selecione</option><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Condomínio">Condomínio</option><option value="Comercial">Comercial</option><option value="Outro">Outro</option></select></div>
+                <div class="campo"><label for="endereco.tipoLogradouro">Tipo de logradouro</label><!-- Cadastro: opções orientam o preenchimento sem alterar os cadastros existentes. -->
+<select id="endereco.tipoLogradouro" th:field="*{endereco.tipoLogradouro}" required><option value="">Selecione</option><option value="Rua">Rua</option><option value="Avenida">Avenida</option><option value="Alameda">Alameda</option><option value="Travessa">Travessa</option><option value="Praça">Praça</option><option value="Estrada">Estrada</option><option value="Rodovia">Rodovia</option><option value="Viela">Viela</option><option value="Outro">Outro</option></select></div>
+                <div class="campo"><label for="endereco.logradouro">Logradouro</label><input id="endereco.logradouro"
+                                                                                             type="text"
+                                                                                             th:field="*{endereco.logradouro}"
+                                                                                             required maxlength="150">
+                </div>
+                <div class="campo"><label for="endereco.numero">Número</label><input id="endereco.numero" type="text"
+                                                                                     th:field="*{endereco.numero}"
+                                                                                     required maxlength="150"></div>
+                <div class="campo"><label for="endereco.bairro">Bairro</label><input id="endereco.bairro" type="text"
+                                                                                     th:field="*{endereco.bairro}"
+                                                                                     required maxlength="150"></div>
+                <div class="campo"><label for="endereco.cep">CEP</label><input id="endereco.cep" type="text"
+                                                                               th:field="*{endereco.cep}" required
+                                                                               maxlength="150"></div>
+                <div class="campo"><label for="endereco.estado">Estado</label><!-- Cadastro: opções orientam o preenchimento sem alterar os cadastros existentes. -->
+<select id="endereco.estado" th:field="*{endereco.estado}" data-estado="endereco" required><option value="">Selecione</option><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option></select></div>
+                <div class="campo"><label for="endereco.cidade">Cidade</label><!-- Cadastro: opções orientam o preenchimento sem alterar os cadastros existentes. -->
+<select id="endereco.cidade" th:field="*{endereco.cidade}" data-cidade="endereco" required><option th:if="${form.endereco != null and form.endereco.cidade != null and !form.endereco.cidade.isEmpty()}" th:value="*{endereco.cidade}" th:text="*{endereco.cidade}"></option><option value="">Selecione</option></select></div>
+                <div class="campo"><label for="endereco.pais">País</label><input id="endereco.pais" type="text"
+                                                                                 th:field="*{endereco.pais}" required
+                                                                                 maxlength="150"></div>
+                <div class="campo"><label for="endereco.observacoes">Observações (opcional)</label><input
+                        id="endereco.observacoes" type="text" th:field="*{endereco.observacoes}" maxlength="150"></div>
+            </div>
+            <!-- RN0021/RN0022: o padrão mantém as três finalidades sem exigir endereços adicionais. -->
+            <input type="hidden" name="endereco.residencial" value="true">
+            <input type="hidden" name="endereco.cobranca" value="true">
+            <input type="hidden" name="endereco.entrega" value="true">
+        </fieldset>
+<!-- Cadastro: opção facultativa; desmarcada não envia nem exige os campos adicionais. -->
+<section th:if="${!edicao}">
+ <label><input type="checkbox" th:field="*{usarOutraCobranca}" data-endereco-opcional="enderecoCobranca">Cadastrar outro endereço para cobrança</label>
+ <fieldset id="enderecoCobranca" th:disabled="${!form.usarOutraCobranca}" th:hidden="${!form.usarOutraCobranca}"><legend>Endereço de cobrança</legend>
+ <div class="campos-grid"><!-- Cadastro: identificação do endereço gerada automaticamente no servidor. -->
+                <div class="campo"><label for="enderecoCobranca.tipoResidencia">Tipo de residência</label><select id="enderecoCobranca.tipoResidencia" th:field="*{enderecoCobranca.tipoResidencia}" required><option value="">Selecione</option><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Condomínio">Condomínio</option><option value="Comercial">Comercial</option><option value="Outro">Outro</option></select></div>
+                <div class="campo"><label for="enderecoCobranca.tipoLogradouro">Tipo de logradouro</label><select id="enderecoCobranca.tipoLogradouro" th:field="*{enderecoCobranca.tipoLogradouro}" required><option value="">Selecione</option><option value="Rua">Rua</option><option value="Avenida">Avenida</option><option value="Alameda">Alameda</option><option value="Travessa">Travessa</option><option value="Praça">Praça</option><option value="Estrada">Estrada</option><option value="Rodovia">Rodovia</option><option value="Viela">Viela</option><option value="Outro">Outro</option></select></div>
+                <div class="campo"><label for="enderecoCobranca.logradouro">Logradouro</label><input id="enderecoCobranca.logradouro" type="text" th:field="*{enderecoCobranca.logradouro}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoCobranca.numero">Número</label><input id="enderecoCobranca.numero" type="text" th:field="*{enderecoCobranca.numero}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoCobranca.bairro">Bairro</label><input id="enderecoCobranca.bairro" type="text" th:field="*{enderecoCobranca.bairro}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoCobranca.cep">CEP</label><input id="enderecoCobranca.cep" type="text" th:field="*{enderecoCobranca.cep}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoCobranca.estado">Estado</label><select id="enderecoCobranca.estado" th:field="*{enderecoCobranca.estado}" data-estado="enderecoCobranca" required><option th:if="${form.enderecoCobranca != null and form.enderecoCobranca.estado != null and !form.enderecoCobranca.estado.isEmpty()}" th:value="*{enderecoCobranca.estado}" th:text="*{enderecoCobranca.estado}"></option><option value="">Selecione</option><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option></select></div>
+                <div class="campo"><label for="enderecoCobranca.cidade">Cidade</label><select id="enderecoCobranca.cidade" th:field="*{enderecoCobranca.cidade}" data-cidade="enderecoCobranca" required><option th:if="${form.enderecoCobranca != null and form.enderecoCobranca.cidade != null and !form.enderecoCobranca.cidade.isEmpty()}" th:value="*{enderecoCobranca.cidade}" th:text="*{enderecoCobranca.cidade}"></option><option value="">Selecione</option></select></div>
+                <div class="campo"><label for="enderecoCobranca.pais">País</label><input id="enderecoCobranca.pais" type="text" th:field="*{enderecoCobranca.pais}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoCobranca.observacoes">Observações (opcional)</label><input id="enderecoCobranca.observacoes" type="text" th:field="*{enderecoCobranca.observacoes}" maxlength="150"></div></div></fieldset>
+</section><!-- Cadastro: opção facultativa; desmarcada não envia nem exige os campos adicionais. -->
+<section th:if="${!edicao}">
+ <label><input type="checkbox" th:field="*{usarOutraEntrega}" data-endereco-opcional="enderecoEntrega">Cadastrar outro endereço para entrega</label>
+ <fieldset id="enderecoEntrega" th:disabled="${!form.usarOutraEntrega}" th:hidden="${!form.usarOutraEntrega}"><legend>Endereço de entrega</legend>
+ <div class="campos-grid"><!-- Cadastro: identificação do endereço gerada automaticamente no servidor. -->
+                <div class="campo"><label for="enderecoEntrega.tipoResidencia">Tipo de residência</label><select id="enderecoEntrega.tipoResidencia" th:field="*{enderecoEntrega.tipoResidencia}" required><option value="">Selecione</option><option value="Casa">Casa</option><option value="Apartamento">Apartamento</option><option value="Condomínio">Condomínio</option><option value="Comercial">Comercial</option><option value="Outro">Outro</option></select></div>
+                <div class="campo"><label for="enderecoEntrega.tipoLogradouro">Tipo de logradouro</label><select id="enderecoEntrega.tipoLogradouro" th:field="*{enderecoEntrega.tipoLogradouro}" required><option value="">Selecione</option><option value="Rua">Rua</option><option value="Avenida">Avenida</option><option value="Alameda">Alameda</option><option value="Travessa">Travessa</option><option value="Praça">Praça</option><option value="Estrada">Estrada</option><option value="Rodovia">Rodovia</option><option value="Viela">Viela</option><option value="Outro">Outro</option></select></div>
+                <div class="campo"><label for="enderecoEntrega.logradouro">Logradouro</label><input id="enderecoEntrega.logradouro" type="text" th:field="*{enderecoEntrega.logradouro}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoEntrega.numero">Número</label><input id="enderecoEntrega.numero" type="text" th:field="*{enderecoEntrega.numero}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoEntrega.bairro">Bairro</label><input id="enderecoEntrega.bairro" type="text" th:field="*{enderecoEntrega.bairro}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoEntrega.cep">CEP</label><input id="enderecoEntrega.cep" type="text" th:field="*{enderecoEntrega.cep}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoEntrega.estado">Estado</label><select id="enderecoEntrega.estado" th:field="*{enderecoEntrega.estado}" data-estado="enderecoEntrega" required><option th:if="${form.enderecoEntrega != null and form.enderecoEntrega.estado != null and !form.enderecoEntrega.estado.isEmpty()}" th:value="*{enderecoEntrega.estado}" th:text="*{enderecoEntrega.estado}"></option><option value="">Selecione</option><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option></select></div>
+                <div class="campo"><label for="enderecoEntrega.cidade">Cidade</label><select id="enderecoEntrega.cidade" th:field="*{enderecoEntrega.cidade}" data-cidade="enderecoEntrega" required><option th:if="${form.enderecoEntrega != null and form.enderecoEntrega.cidade != null and !form.enderecoEntrega.cidade.isEmpty()}" th:value="*{enderecoEntrega.cidade}" th:text="*{enderecoEntrega.cidade}"></option><option value="">Selecione</option></select></div>
+                <div class="campo"><label for="enderecoEntrega.pais">País</label><input id="enderecoEntrega.pais" type="text" th:field="*{enderecoEntrega.pais}" maxlength="150" required></div>
+                <div class="campo"><label for="enderecoEntrega.observacoes">Observações (opcional)</label><input id="enderecoEntrega.observacoes" type="text" th:field="*{enderecoEntrega.observacoes}" maxlength="150"></div></div></fieldset>
+</section>
+        <p th:if="${edicao}">Senha, status, endereços e cartões são mantidos. Use as opções próprias para
+            alterá-los.</p>
+        <div class="acoes">
+            <button type="submit" data-cy="salvar" th:text="${edicao ? 'Salvar alterações' : 'Cadastrar'}"></button>
+            <a href="/clientes">Cancelar</a></div>
+    </form>
+</main>
+<footer>
+    <div class="wrap">Livraria HF</div>
+</footer>
+<!-- Cadastro: municípios locais e alternância dos campos opcionais, sem depender de API externa. -->
+<script src="/cadastro-cliente.js" defer></script>
+</body>
+</html>

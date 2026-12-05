@@ -1,658 +1,148 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Clientes | Livraria HF</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-
     <link rel="stylesheet" href="/custom.css">
-
-    <style>
-
-        .clientes-area {
-            padding: 55px 0 70px;
-        }
-
-        .clientes-header {
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 25px;
-            margin-bottom: 25px;
-        }
-
-        .clientes-title {
-            margin: 18px 0 8px;
-            font-family: "Fraunces", serif;
-            font-size: 42px;
-            color: var(--ink);
-        }
-
-        .clientes-description {
-            color: var(--ink-soft);
-            font-size: 16px;
-            margin: 0;
-        }
-
-        .clientes-lista {
-            border-top: 1px solid var(--line);
-        }
-
-        .cliente-item {
-            border-bottom: 1px solid var(--line);
-        }
-
-        .cliente-item summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 20px 18px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            gap: 20px;
-
-            font-weight: 600;
-            font-size: 18px;
-
-            color: var(--ink);
-        }
-
-        .cliente-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .cliente-item summary::after {
-            content: "+";
-            font-size: 25px;
-            font-weight: 400;
-            color: var(--brass);
-        }
-
-        .cliente-item[open] summary::after {
-            content: "−";
-        }
-
-        .cliente-item summary:hover {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
-        .cliente-nome {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .cliente-id {
-            color: var(--ink-soft);
-            font-size: 13px;
-            font-weight: 400;
-        }
-
-        .cliente-detalhes {
-            padding: 5px 25px 28px;
-            background: rgba(255, 253, 247, 0.35);
-        }
-
-        .detalhes-secao {
-            padding: 18px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .detalhes-secao:last-of-type {
-            border-bottom: none;
-        }
-
-        .detalhes-titulo {
-            margin: 0 0 15px;
-
-            font-family: "Fraunces", serif;
-            font-size: 20px;
-
-            color: var(--brass);
-        }
-
-        .dados-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px 30px;
-        }
-
-        .dado {
-            display: grid;
-            gap: 4px;
-        }
-
-        .dado-label {
-            font-size: 12px;
-            color: var(--ink-soft);
-
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .dado-valor {
-            font-size: 15px;
-            color: var(--ink);
-            word-break: break-word;
-        }
-
-        .status-ativo,
-        .status-inativo {
-            display: inline-block;
-
-            padding: 6px 12px;
-
-            border: 1px solid var(--line);
-
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .status-inativo {
-            opacity: 0.6;
-        }
-
-        .cliente-acoes {
-            display: flex;
-            gap: 10px;
-
-            margin-top: 20px;
-
-            flex-wrap: wrap;
-        }
-
-        .btn-acao {
-            display: inline-block;
-
-            padding: 10px 17px;
-
-            background: var(--ink);
-            color: white;
-
-            text-decoration: none;
-
-            font-size: 14px;
-            font-weight: 600;
-
-            border-radius: 2px;
-        }
-
-        .btn-acao:hover {
-            opacity: 0.88;
-        }
-
-        .btn-inativar {
-            background: #7a3f35;
-        }
-
-        .btn-ativar {
-            background: #315b43;
-        }
-
-        .clientes-voltar {
-            display: inline-block;
-
-            margin-top: 35px;
-
-            color: var(--ink);
-
-            text-decoration: none;
-
-            border-bottom: 1px solid var(--ink);
-
-            padding-bottom: 3px;
-
-            font-weight: 600;
-        }
-
-        @media (max-width: 800px) {
-
-            .dados-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-        }
-
-        @media (max-width: 550px) {
-
-            .dados-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .clientes-title {
-                font-size: 34px;
-            }
-
-        }
-
-    </style>
-
+    <link rel="stylesheet" href="/cliente.css">
 </head>
-
-
 <body>
-
-<div class="texture"></div>
-
-
+<!-- Intervenção: navegação comum conecta cadastro, consulta e administração às rotas reais. -->
 <header class="topbar">
-
-    <div class="topbar-inner">
-
-        <div class="brand">
-
-            <span class="brand-mark">
-                Livraria HF
-            </span>
-
-            <span class="brand-tag">
-                Da busca a entrega, cada etapa foi pensada para ser simples
-            </span>
-
-        </div>
-
-    </div>
-
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
 </header>
-
-
 <nav class="catalog-nav">
-
-    <div class="wrap">
-
-        <a href="/admin" class="admin">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.6">
-
-                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
-
-                <path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V20a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .33-1.87 1.7 1.7 0 0 0-1.55-1H4a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.33-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.33h.02a1.7 1.7 0 0 0 1-1.55V4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.02a1.7 1.7 0 0 0 1.87-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.7 1.7 0 0 0-.33 1.87v.02a1.7 1.7 0 0 0 1.55 1H20a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/>
-
-            </svg>
-
-            Área administrativa - Login
-
-        </a>
-
-    </div>
-
+    <div class="wrap"><a href="/admin">Área administrativa</a><a href="/clientes">Clientes</a><a href="/cadastro">Cadastrar
+        cliente</a></div>
 </nav>
-
-
-<section class="clientes-area">
-
-    <div class="wrap">
-
-
-        <div class="clientes-header">
-
-            <div class="eyebrow-line">
-
-                <span class="rule"></span>
-
-                Livraria HF
-
-            </div>
-
-
-            <!-- CONSULTAR -->
-
-            <h1 class="clientes-title"
-                th:if="${modo == 'consultar'}">
-
-                Clientes
-
-            </h1>
-
-
-            <!-- ALTERAR -->
-
-            <h1 class="clientes-title"
-                th:if="${modo == 'alterar'}">
-
-                Clientes - Alterar
-
-            </h1>
-
-
-            <!-- INATIVAR -->
-
-            <h1 class="clientes-title"
-                th:if="${modo == 'inativar'}">
-
-                Clientes - Inativar
-
-            </h1>
-
-
-            <!-- TEXTO CONSULTAR -->
-
-            <p class="clientes-description"
-               th:if="${modo == 'consultar'}">
-
-                Consulte os clientes cadastrados na Livraria HF.
-
-            </p>
-
-
-            <!-- TEXTO ALTERAR -->
-
-            <p class="clientes-description"
-               th:if="${modo == 'alterar'}">
-
-                Altere os dados cadastrais do cliente.
-
-            </p>
-
-
-            <!-- TEXTO INATIVAR -->
-
-            <p class="clientes-description"
-               th:if="${modo == 'inativar'}">
-
-                Selecione um cliente para inativar ou ativar seu cadastro.
-
-            </p>
-
-        </div>
-
-
-        <div class="clientes-lista">
-
-
-            <details class="cliente-item"
-                     th:each="cliente : ${clientes}">
-
-
-                <summary>
-
-                    <div class="cliente-nome">
-
-                        <span th:text="${cliente.nome}">
-                            Nome do cliente
-                        </span>
-
-                        <span class="cliente-id">
-
-                            ID:
-
-                            <span th:text="${cliente.id}">
-                                1
-                            </span>
-
-                        </span>
-
-                    </div>
-
-                </summary>
-
-
-                <div class="cliente-detalhes">
-
-
-                    <!-- DADOS PESSOAIS -->
-
-                    <div class="detalhes-secao">
-
-                        <h3 class="detalhes-titulo">
-                            Dados pessoais
-                        </h3>
-
-
-                        <div class="dados-grid">
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    CPF
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.cpf}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    E-mail
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.email}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    Telefone
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.telefone}">
-                                    -
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- ENDEREÇO -->
-
-                    <div class="detalhes-secao">
-
-                        <h3 class="detalhes-titulo">
-                            Endereço
-                        </h3>
-
-
-                        <div class="dados-grid">
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    CEP
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.cep}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    Logradouro
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.logradouro}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    Número
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.numero}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    Bairro
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.bairro}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    Cidade
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.cidade}">
-                                    -
-                                </span>
-
-                            </div>
-
-
-                            <div class="dado">
-
-                                <span class="dado-label">
-                                    Estado
-                                </span>
-
-                                <span class="dado-valor"
-                                      th:text="${cliente.estado}">
-                                    -
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- STATUS -->
-
-                    <div class="detalhes-secao">
-
-                        <h3 class="detalhes-titulo">
-                            Status
-                        </h3>
-
-
-                        <span th:if="${cliente.ativo}"
-                              class="status-ativo">
-
-                            Ativo
-
-                        </span>
-
-
-                        <span th:unless="${cliente.ativo}"
-                              class="status-inativo">
-
-                            Inativo
-
-                        </span>
-
-                    </div>
-
-
-                    <!-- BOTÕES -->
-
-                    <div class="cliente-acoes">
-
-                        <!-- TELA ALTERAR: SOMENTE ALTERAR -->
-                        <a th:if="${modo == 'alterar'}"
-                           th:href="@{/clientes/editar/{id}(id=${cliente.id})}"
-                           class="btn-acao">
-
-                            Alterar
-
-                        </a>
-
-
-                        <!-- TELA INATIVAR: CLIENTE ATIVO -->
-                        <a th:if="${modo == 'inativar' && cliente.ativo}"
-                           th:href="@{/clientes/inativar/{id}(id=${cliente.id})}"
-                           class="btn-acao btn-inativar">
-
-                            Inativar
-
-                        </a>
-
-
-                        <!-- TELA INATIVAR: CLIENTE INATIVO -->
-                        <a th:if="${modo == 'inativar' && !cliente.ativo}"
-                           th:href="@{/clientes/ativar/{id}(id=${cliente.id})}"
-                           class="btn-acao btn-ativar">
-
-                            Ativar
-
-                        </a>
-
-                    </div>
-
-
+<main class="wrap cliente-area"><h1>Clientes</h1>
+    <p class="sucesso" role="status" data-cy="sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+    <!-- RF0024: filtros isolados e combinados de todos os campos de identificação. -->
+    <form action="/clientes" method="get" data-cy="filtros">
+        <details>
+            <summary>Filtros de consulta</summary>
+            <div class="campos-grid">
+                <div class="campo"><label for="f-id">Código</label><input id="f-id" name="id" type="text"
+                                                                          th:value="${filtros['id']}"></div>
+                <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text"
+                                                                          th:value="${filtros['nome']}"></div>
+                <div class="campo"><label for="f-genero">Gênero</label><input id="f-genero" name="genero" type="text"
+                                                                              th:value="${filtros['genero']}"></div>
+                <div class="campo"><label for="f-dataNascimento">Data de nascimento</label><input id="f-dataNascimento"
+                                                                                                  name="dataNascimento"
+                                                                                                  type="date"
+                                                                                                  th:value="${filtros['dataNascimento']}">
                 </div>
-
-            </details>
-
-        </div>
-
-
-        <a href="/admin"
-           class="clientes-voltar">
-
-            Voltar para Área Administrativa
-
-        </a>
-
-
-    </div>
-
-</section>
-
-
+                <div class="campo"><label for="f-cpf">CPF</label><input id="f-cpf" name="cpf" type="text"
+                                                                        th:value="${filtros['cpf']}"></div>
+                <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email"
+                                                                             th:value="${filtros['email']}"></div>
+                <div class="campo"><label for="f-tipoTelefone">Tipo de telefone</label><input id="f-tipoTelefone"
+                                                                                              name="tipoTelefone"
+                                                                                              type="text"
+                                                                                              th:value="${filtros['tipoTelefone']}">
+                </div>
+                <div class="campo"><label for="f-ddd">DDD</label><input id="f-ddd" name="ddd" type="text"
+                                                                        th:value="${filtros['ddd']}"></div>
+                <div class="campo"><label for="f-telefone">Número do telefone (sem DDD)</label><input id="f-telefone"
+                                                                                                      name="telefone"
+                                                                                                      type="text"
+                                                                                                      th:value="${filtros['telefone']}">
+                </div>
+                <div class="campo"><label for="f-apelido">Nome do endereço</label><input id="f-apelido" name="apelido"
+                                                                                         type="text"
+                                                                                         th:value="${filtros['apelido']}">
+                </div>
+                <div class="campo"><label for="f-tipoResidencia">Tipo de residência</label><input id="f-tipoResidencia"
+                                                                                                  name="tipoResidencia"
+                                                                                                  type="text"
+                                                                                                  th:value="${filtros['tipoResidencia']}">
+                </div>
+                <div class="campo"><label for="f-tipoLogradouro">Tipo de logradouro</label><input id="f-tipoLogradouro"
+                                                                                                  name="tipoLogradouro"
+                                                                                                  type="text"
+                                                                                                  th:value="${filtros['tipoLogradouro']}">
+                </div>
+                <div class="campo"><label for="f-logradouro">Logradouro</label><input id="f-logradouro"
+                                                                                      name="logradouro" type="text"
+                                                                                      th:value="${filtros['logradouro']}">
+                </div>
+                <div class="campo"><label for="f-numero">Número</label><input id="f-numero" name="numero" type="text"
+                                                                              th:value="${filtros['numero']}"></div>
+                <div class="campo"><label for="f-bairro">Bairro</label><input id="f-bairro" name="bairro" type="text"
+                                                                              th:value="${filtros['bairro']}"></div>
+                <div class="campo"><label for="f-cep">CEP</label><input id="f-cep" name="cep" type="text"
+                                                                        th:value="${filtros['cep']}"></div>
+                <div class="campo"><label for="f-cidade">Cidade</label><input id="f-cidade" name="cidade" type="text"
+                                                                              th:value="${filtros['cidade']}"></div>
+                <div class="campo"><label for="f-estado">Estado</label><input id="f-estado" name="estado" type="text"
+                                                                              th:value="${filtros['estado']}"></div>
+                <div class="campo"><label for="f-pais">País</label><input id="f-pais" name="pais" type="text"
+                                                                          th:value="${filtros['pais']}"></div>
+                <div class="campo"><label for="f-observacoes">Observações (opcional)</label><input id="f-observacoes"
+                                                                                                   name="observacoes"
+                                                                                                   type="text"
+                                                                                                   th:value="${filtros['observacoes']}">
+                </div>
+                <div class="campo"><label for="f-ativo">Status</label><select name="ativo" id="f-ativo">
+                    <option value="">Todos</option>
+                    <option value="true" th:selected="${filtros['ativo'] == 'true'}">Ativo</option>
+                    <option value="false" th:selected="${filtros['ativo'] == 'false'}">Inativo</option>
+                </select></div>
+            </div>
+        </details>
+        <div class="acoes">
+            <button type="submit" data-cy="consultar">Consultar</button>
+            <a href="/clientes">Limpar filtros</a></div>
+    </form>
+    <p data-cy="vazio" th:if="${#lists.isEmpty(clientes)}">Nenhum cliente encontrado.</p>
+    <!-- Intervenção: lista usa exclusivamente dados persistidos e nunca exibe credenciais. -->
+    <details class="cliente-item" data-cy="cliente" th:each="c : ${clientes}" th:attr="data-id=${c.id}">
+        <summary><span data-cy="nome" th:text="${c.nome}"></span><span th:text="'Código ' + ${c.id}"></span><strong
+                data-cy="status" th:text="${c.ativo ? 'Ativo' : 'Inativo'}"></strong></summary>
+        <dl class="dados-grid">
+            <div>
+                <dt>CPF</dt>
+                <dd data-cy="cpf" th:text="${c.cpf}"></dd>
+            </div>
+            <div>
+                <dt>E-mail</dt>
+                <dd data-cy="email" th:text="${c.email}"></dd>
+            </div>
+            <div>
+                <dt>Gênero</dt>
+                <dd th:text="${c.genero}"></dd>
+            </div>
+            <div>
+                <dt>Nascimento</dt>
+                <dd th:text="${c.dataNascimento}"></dd>
+            </div>
+            <div>
+                <dt>Telefone</dt>
+                <dd th:text="${c.tipoTelefone + ' (' + c.ddd + ') ' + c.telefone}"></dd>
+            </div>
+        </dl>
+        <div class="acoes"><a data-cy="editar" th:href="@{/clientes/editar/{id}(id=${c.id})}">Alterar dados</a>
+            <a data-cy="enderecos" th:href="@{/clientes/{id}/enderecos(id=${c.id})}">Endereços</a><a data-cy="cartoes"
+                                                                                                     th:href="@{/clientes/{id}/cartoes(id=${c.id})}">Cartões</a>
+            <a data-cy="senha" th:href="@{/clientes/{id}/senha(id=${c.id})}">Alterar senha</a><a data-cy="transacoes"
+                                                                                                 th:href="@{/clientes/{id}/transacoes(id=${c.id})}">Transações
+                e ranking</a><a data-cy="historico" th:href="@{/clientes/{id}/historico(id=${c.id})}">Histórico
+                cadastral</a></div>
+        <!-- RF0023: alteração de status é POST e mantém o cliente na consulta. -->
+        <form th:if="${c.ativo}" method="post" th:action="@{/clientes/inativar/{id}(id=${c.id})}">
+            <button class="inativar" data-cy="inativar">Inativar cliente</button>
+        </form>
+        <form th:unless="${c.ativo}" method="post" th:action="@{/clientes/ativar/{id}(id=${c.id})}">
+            <button data-cy="ativar">Reativar cliente</button>
+        </form>
+    </details>
+    <p>A inativação preserva os dados e o histórico. Este módulo não exclui clientes fisicamente.</p>
+</main>
 <footer>
-
-    <div class="wrap">
-
-        <span>
-            Livraria HF
-        </span>
-
-    </div>
-
+    <div class="wrap">Livraria HF</div>
 </footer>
-
-
 </body>
-
 </html>

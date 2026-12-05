@@ -1,0 +1,66 @@
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.1.0                                                                         │
+  │ Browser:        Electron 146 (headless) (deprecated)                                           │
+  │ Node Version:   v24.21.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (chatbot.cy.js)                                                        │
+  │ Searched:       cypress/e2e/chatbot.cy.js                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  chatbot.cy.js                                                                   (1 of 1)
+
+
+  RNF0044 — chatbot com IA generativa e PostgreSQL
+    √ 1. Confere massa real e registra o modelo ajustado usado na geração (31303ms)
+    √ 2. Personaliza usando preferências e reconhece a compra de Ana (12080ms)
+    √ 3. Produz recomendação diferente para Bruno com histórico de Literatura (12185ms)
+    √ 4. Ajuda a buscar livros de uma categoria sem misturar outras (16162ms)
+    √ 5. Responde dúvida livre sobre o tema de um livro (14738ms)
+    √ 6. Sugere conteúdo relevante no próprio chat (16439ms)
+    √ 7. Persiste avaliações útil e não útil na mesma resposta (10831ms)
+    √ 8. Impede uso anônimo e alteração de feedback de outro cliente (2936ms)
+
+
+  8 passing (2m)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        8                                                                                │
+  │ Passing:      8                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 minute, 57 seconds                                                             │
+  │ Spec Ran:     chatbot.cy.js                                                                    │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  chatbot.cy.js                            01:57        8        8        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    √  All specs passed!                        01:57        8        8        -        -        -  
+

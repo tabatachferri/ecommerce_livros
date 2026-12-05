@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histórico das operações | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body><!-- Intervenção: fluxo de compra persistente, sem dados fictícios no navegador. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">Livraria HF</span></a></div>
+</header>
+<nav class="wrap acoes"><a href="/livros">Livros</a><a href="/carrinho">Carrinho</a><a href="/clientes">Clientes</a><a
+        href="/admin">Administração</a></nav>
+<main class="wrap cliente-area"><h1>Histórico das operações</h1>
+    <p th:if="${erro}" th:text="${erro}" role="alert" class="erros" data-cy="erro-compra"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <!-- RNF0012: registros reais de escrita com responsável, data, antes e depois. -->
+    <article class="registro" th:each="l : ${logs}" data-cy="log-compra"><h2 th:text="${l.operacao}"></h2>
+        <p th:text="${l.referencia}"></p>
+        <p th:text="${l.dataHora + ' — ' + l.usuario}"></p>
+        <h3>Antes</h3>
+        <p th:text="${l.antes}"></p>
+        <h3>Depois</h3>
+        <p th:text="${l.depois}"></p></article>
+</main>
+</body>
+</html>

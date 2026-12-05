@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistente de leitura | Livraria HF</title>
+<link rel="stylesheet" href="/custom.css"><link rel="stylesheet" href="/cliente.css"><link rel="stylesheet" href="/chatbot.css"></head>
+<body><main class="wrap cliente-area">
+<!-- Intervenção RNF0044: recomendações ficam dentro do chat; preferências são declaradas explicitamente pelo cliente. -->
+<nav><a href="/livros">Catálogo de livros</a> · <a href="/minhas-compras">Minhas compras</a></nav>
+<!-- RNF0044: encerra a identidade antes da demonstração do outro cliente. -->
+<form method="post" action="/chatbot/sair"><input type="hidden" name="_csrf" th:value="${chatbotCsrf}"><button>Sair do chat</button></form>
+<h1>Assistente de leitura</h1>
+<p>Cliente: <strong data-cy="cliente-chat" th:text="${chat.nome}"></strong></p>
+<p th:if="${erro}" th:text="${erro}" role="alert" class="erros" data-cy="erro-chat"></p>
+<p th:if="${sucesso != null and sucesso != 'Preferências salvas.'}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso-chat"></p>
+<details open><summary>Minhas preferências de leitura</summary>
+<form method="post" action="/chatbot/preferencias" data-cy="preferencias-chat">
+    <input type="hidden" name="_csrf" th:value="${chatbotCsrf}">
+    <fieldset><legend>Categorias que gostaria de ler</legend>
+        <label th:each="categoria : ${chat.categorias}" style="display:inline-block;margin:8px">
+            <input type="checkbox" name="categorias" th:value="${categoria}" th:checked="${chat.preferencias.contains(categoria)}">
+            <span th:text="${categoria}"></span>
+        </label>
+    </fieldset>
+    <label>Outros interesses (opcional)<textarea name="interesses" maxlength="1000" rows="2" th:text="${chat.interesses}"></textarea></label>
+    <button type="submit">Salvar preferências</button>
+    <!-- RNF0044: confirmação junto ao botão evita que o cliente deixe de perceber o salvamento. -->
+    <p th:if="${sucesso == 'Preferências salvas.'}" class="sucesso" role="status" aria-live="polite" data-cy="sucesso-chat">Preferências salvas com sucesso.</p>
+</form></details>
+<!-- Intervenção: mostra as compras efetivamente usadas, sem tratar pedidos pendentes como compras concluídas. -->
+<details><summary>Histórico de compras usado nas sugestões</summary>
+    <p th:if="${chat.compras.isEmpty()}">Você ainda não tem compras entregues. Informe suas preferências para começar.</p>
+    <p th:each="compra : ${chat.compras}" data-cy="historico-chat"
+       th:text="${'Pedido #' + compra.pedidoId + ' — ' + compra.quantidade + ' × ' + compra.titulo}"></p>
+</details>
+<section class="chat-conversas" aria-label="Conversa" data-cy="conversa-chat">
+    <p th:if="${chat.interacoes.isEmpty()}">Pergunte sobre livros, peça ajuda para buscar um título ou solicite uma recomendação.</p>
+    <!-- Intervenção: th:text escapa conteúdo do modelo; respostas não são executadas como HTML ou JavaScript. -->
+    <!-- RNF0044: conversas antigas ficam recolhidas, sem apagar ou alterar registros usados no treinamento. -->
+    <details class="chat-historico" th:if="${chat.interacoes.size() > 1}" data-cy="conversas-anteriores">
+        <summary th:text="${'Conversas anteriores (' + (chat.interacoes.size() - 1) + ')'}"></summary>
+        <p>Abra uma pergunta para consultar a resposta e sua avaliação.</p>
+        <th:block th:each="interacao, ordem : ${chat.interacoes}">
+            <th:block th:if="${!ordem.last}">
+                <th:block th:replace="~{chat-interacao :: bloco(${interacao}, false)}"></th:block>
+            </th:block>
+        </th:block>
+    </details>
+    <!-- A última interação permanece aberta para facilitar a demonstração e o registro de feedback. -->
+    <th:block th:each="interacao, ordem : ${chat.interacoes}">
+        <th:block th:if="${ordem.last}">
+            <h2>Última pergunta e resposta</h2>
+            <th:block th:replace="~{chat-interacao :: bloco(${interacao}, true)}"></th:block>
+        </th:block>
+    </th:block>
+</section>
+<form method="post" action="/chatbot/mensagem" data-cy="pergunta-chat">
+    <input type="hidden" name="_csrf" th:value="${chatbotCsrf}">
+    <label>Sua pergunta<textarea name="pergunta" required maxlength="2000" rows="3" placeholder="Quero uma sugestão de leitura sobre tecnologia."></textarea></label>
+    <button type="submit">Enviar pergunta</button>
+</form>
+</main></body></html>

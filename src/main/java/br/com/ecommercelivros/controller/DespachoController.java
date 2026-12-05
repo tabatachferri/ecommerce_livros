@@ -8,6 +8,7 @@ public class DespachoController {
 
     @GetMapping("/despacho")
     public String despacho() {
-        return "despacho";
+        // Intervenção RF0039: o endereço antigo encaminha ao despacho de pedidos persistidos, substituindo o protótipo.
+        return "redirect:/admin/pedidos";
     }
 }

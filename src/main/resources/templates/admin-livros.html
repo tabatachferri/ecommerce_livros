@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastrar livro | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body><!-- Intervenção: fluxo de compra persistente, sem dados fictícios no navegador. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">Livraria HF</span></a></div>
+</header>
+<nav class="wrap acoes"><a href="/livros">Livros</a><a href="/carrinho">Carrinho</a><a href="/clientes">Clientes</a><a
+        href="/admin">Administração</a></nav>
+<main class="wrap cliente-area"><h1>Cadastrar livro</h1>
+    <p th:if="${erro}" th:text="${erro}" role="alert" class="erros" data-cy="erro-compra"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <!-- RN0011/RN0013: o preço virá da entrada de custo e do grupo cadastrado. -->
+    <form method="post" action="/admin/livros" data-cy="livro-form">
+        <div class="campos-grid"><label class="campo">Título<input name="titulo" type="text" required></label><label
+                class="campo">Autor<input name="autor" type="text" required></label><label class="campo">Categorias
+            (separe por vírgula)<input name="categorias" type="text" required></label><label class="campo">Editora<input
+                name="editora" type="text" required></label><label class="campo">Edição<input name="edicao" type="text"
+                                                                                              required></label><label
+                class="campo">ISBN<input name="isbn" type="text" required></label><label class="campo">Código de
+            barras<input name="codigoBarras" type="text" required></label><label class="campo">Ano<input name="ano"
+                                                                                                         type="number"
+                                                                                                         required
+                                                                                                         min="1"></label><label
+                class="campo">Número de páginas<input name="paginas" type="number" required min="1"></label><label
+                class="campo">Altura (cm)<input name="altura" type="number" required min="0.001"
+                                                step="0.001"></label><label class="campo">Largura (cm)<input
+                name="largura" type="number" required min="0.001" step="0.001"></label><label class="campo">Profundidade
+            (cm)<input name="profundidade" type="number" required min="0.001" step="0.001"></label><label class="campo">Peso
+            (kg)<input name="peso" type="number" required min="0.001" step="0.001"></label><label class="campo">Grupo de
+            precificação<select name="grupo" required>
+                <option th:each="g : ${grupos}" th:value="${g.nome}"
+                        th:text="${g.nome + ' — margem ' + g.margem + '%'}"></option>
+            </select></label></div>
+        <label class="campo">Sinopse<textarea name="sinopse" required></textarea></label>
+        <button type="submit" data-cy="salvar-livro">Cadastrar livro</button>
+    </form>
+    <a href="/admin/estoque">Entrada em estoque</a></main>
+</body>
+</html>

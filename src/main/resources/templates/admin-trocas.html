@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestão de trocas | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body>
+<!-- Intervenção RF0042/RF0043/RF0044: substitui escolhas arbitrárias de status por autorização e confirmação de recebimento. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand-mark" href="/">Livraria HF</a></div>
+</header>
+<nav class="wrap acoes"><a href="/admin">Administração</a><a href="/admin/pedidos">Pedidos</a><a href="/admin/trocas">Trocas</a><a
+        href="/admin/estoque">Estoque</a><a href="/admin/operacoes">Histórico de operações</a></nav>
+<main class="wrap cliente-area"><h1>Gestão de trocas</h1>
+    <p>Administrador: <strong th:text="${adminUsuario}"></strong></p>
+    <p th:if="${erroTroca}" th:text="${erroTroca}" role="alert" class="erros" data-cy="erro-troca"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <p th:if="${trocas.empty}">Nenhuma troca registrada.</p>
+    <article class="registro" th:each="troca : ${trocas}" data-cy="troca-admin"
+             th:attr="data-id=${troca.id},data-pedido=${troca.pedidoCompra.id},data-livro=${troca.itemPedido.livroId}">
+        <h2>Troca #<span th:text="${troca.id}"></span> — pedido #<span th:text="${troca.pedidoCompra.id}"></span></h2>
+        <p>Cliente: <span th:text="${troca.pedidoCompra.cliente.nome}"></span></p>
+        <p th:text="${troca.itemPedido.titulo}"></p>
+        <p>Quantidade: <strong data-cy="troca-quantidade" th:text="${troca.quantidade}"></strong></p>
+        <p>Status da troca: <strong data-cy="troca-status" th:text="${troca.status}"></strong></p>
+        <p>Status da compra: <strong data-cy="compra-status" th:text="${troca.pedidoCompra.status}"></strong></p>
+        <form th:if="${troca.status == 'EM TROCA'}" method="post"
+              th:action="@{/admin/trocas/{id}/autorizar(id=${troca.id})}">
+            <input type="hidden" name="_csrf" th:value="${adminCsrf}">
+            <button type="submit" data-cy="autorizar-troca">Autorizar troca</button>
+        </form>
+        <!-- Intervenção: RF0044 cita EM TROCA; o recebimento aceita também TROCA AUTORIZADA para conservar o fluxo da autorização. -->
+        <form th:if="${troca.status == 'EM TROCA' or troca.status == 'TROCA AUTORIZADA'}" method="post"
+              th:action="@{/admin/trocas/{id}/receber(id=${troca.id})}" data-cy="receber-troca-form">
+            <input type="hidden" name="_csrf" th:value="${adminCsrf}">
+            <label>Os livros devem retornar ao estoque? <select name="retornarEstoque" required>
+                <option value="">Selecione</option>
+                <option value="true">Sim</option>
+                <option value="false">Não</option>
+            </select></label>
+            <button type="submit" data-cy="receber-troca">Confirmar recebimento e gerar cupom</button>
+        </form>
+        <p th:if="${troca.recebidoEm != null}">Recebimento: <span
+                th:text="${#temporals.format(troca.recebidoEm, 'dd/MM/yyyy HH:mm:ss')}"></span>. Retorno ao estoque:
+            <strong data-cy="retorno-estoque" th:text="${troca.retornarEstoque ? 'Sim' : 'Não'}"></strong></p>
+        <p th:if="${troca.cupom != null}">Cupom: <strong data-cy="cupom-troca" th:text="${troca.cupom.codigo}"></strong>
+            — R$ <span data-cy="valor-cupom-troca" th:text="${troca.cupom.valor}"></span></p>
+    </article>
+</main>
+</body>
+</html>
+

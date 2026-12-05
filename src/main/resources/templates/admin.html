@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
 
@@ -69,13 +69,22 @@
 
             </svg>
 
-            Área administrativa - Login
+            Área administrativa
 
         </a>
 
     </div>
 
 </nav>
+
+<!-- Intervenção RF0043: liga o painel administrativo à consulta real de pedidos de troca. -->
+<div class="wrap"><a href="/admin/trocas">Gerenciar trocas e recebimentos</a></div>
+<!-- Intervenção RF0039/RF0040: o acesso administrativo protege os novos comandos de despacho e confirmação de entrega. -->
+<div class="wrap" th:if="${adminUsuario == null}"><a href="/admin/acesso" class="btn-primary" data-cy="acesso-admin">Entrar como administrador</a></div>
+<div class="wrap" th:if="${adminUsuario != null}">
+    <p>Administrador: <strong th:text="${adminUsuario}"></strong></p>
+    <form method="post" action="/admin/sair"><input type="hidden" name="_csrf" th:value="${adminCsrf}"><button type="submit" data-cy="sair-admin">Sair do acesso administrativo</button></form>
+</div>
 
 
 <!-- ========================= -->
@@ -219,7 +228,8 @@
 
                 <br>
 
-                <a href="/clientes" class="btn-primary">
+                <!-- Intervenção: acesso à inativação lógica de clientes (RF0023). -->
+                <a href="/clientes/inativar" class="btn-primary">
                     Acessar
                 </a>
 
@@ -234,6 +244,13 @@
 
 
         <!-- ========================= -->
+        <!-- Intervenção: preparação real de livros/estoque e consulta da auditoria da entrega de pedidos. -->
+        <nav class="acoes" aria-label="Preparar a compra">
+            <a href="/admin/livros" class="btn-primary">Cadastrar livro</a>
+            <a href="/admin/estoque" class="btn-primary">Entrada em estoque</a>
+            <a href="/admin/operacoes" class="btn-primary">Histórico das operações</a>
+            <a href="/livros" class="btn-primary">Iniciar compra</a>
+        </nav>
         <!-- OUTRAS FUNÇÕES -->
         <!-- ========================= -->
 
@@ -270,7 +287,7 @@
             </div>
 
 
-            <!-- ALTERAR STATUS -->
+            <!-- Intervenção RF0039/RF0040: substitui a escolha genérica de status pelo fluxo real de despacho e entrega. -->
 
             <div class="index-card">
 
@@ -279,16 +296,16 @@
                 </span>
 
                 <h3>
-                    Alterar status
+                    Despacho e entrega
                 </h3>
 
                 <p>
-                    Atualize o status dos pedidos durante o processo de entrega.
+                    Despache pedidos aprovados e confirme a entrega dos pedidos em transporte.
                 </p>
 
                 <br>
 
-                <a href="/admin/status" class="btn-primary">
+                <a href="/admin/pedidos" class="btn-primary">
                     Acessar
                 </a>
 

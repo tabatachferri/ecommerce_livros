@@ -8,6 +8,7 @@ public class PagamentoController {
 
     @GetMapping("/pagamento")
     public String pagamento() {
-        return "pagamento";
+        // Intervenção RF0036: antiga página estática leva ao checkout funcional.
+        return "redirect:/checkout";
     }
 }

@@ -13,6 +13,7 @@
           rel="stylesheet">
 
     <link rel="stylesheet" href="/custom.css">
+<link rel="stylesheet" href="/catalogo-chat.css">
 </head>
 
 <body>
@@ -30,7 +31,8 @@
         </div>
 
         <div class="auth-links">
-            <a href="/login">Entrar</a>
+            <!-- RNF0044: o acesso do cliente usa o formulário autenticado do chatbot. -->
+            <a href="/chatbot/acesso">Entrar</a>
             <a href="/cadastro" class="btn-create">Criar conta</a>
         </div>
 
@@ -60,7 +62,8 @@
         </a>
 
 
-        <button type="button">
+        <!-- RF0033/RNF0044: navegação para a funcionalidade real. -->
+<a href="/carrinho">
 
             <svg viewBox="0 0 24 24"
                  fill="none"
@@ -75,10 +78,11 @@
 
             Carrinho
 
-        </button>
+        </a>
 
 
-        <button type="button">
+        <!-- RF0033/RNF0044: navegação para a funcionalidade real. -->
+<a href="/minhas-compras">
 
             <svg viewBox="0 0 24 24"
                  fill="none"
@@ -92,10 +96,11 @@
 
             Meus pedidos
 
-        </button>
+        </a>
 
 
-        <button type="button">
+        <!-- RF0033/RNF0044: navegação para a funcionalidade real. -->
+<a href="/chatbot">
 
             <svg viewBox="0 0 24 24"
                  fill="none"
@@ -109,7 +114,7 @@
 
             Chatbot de recomendações
 
-        </button>
+        </a>
 
 
         <a href="/admin" class="admin">
@@ -162,9 +167,10 @@
                     Ver catálogo
                 </a>
 
-                <button type="button" class="btn-ghost">
+                <!-- RF0033/RNF0044: navegação para a funcionalidade real. -->
+<a href="/chatbot" class="btn-ghost">
                     Falar com o chatbot
-                </button>
+                </a>
 
             </div>
 
@@ -270,6 +276,19 @@
 
 
 
+
+
+<!-- Chat no catálogo: conteúdo inserido como texto, sem executar HTML produzido pela IA. -->
+<aside class="hf-chat" id="hf-chat" aria-label="Assistente de leitura" hidden>
+  <header class="hf-chat-head"><div><span class="hf-chat-eyebrow">LIVRARIA HF · ASSISTENTE</span><h2>Encontre sua próxima leitura</h2><p id="hf-chat-identity">Converse sobre livros, sem precisar de cadastro.</p></div><button type="button" id="hf-chat-close" aria-label="Fechar conversa">×</button></header>
+  <div class="hf-chat-messages" id="hf-chat-messages" role="log" aria-live="polite"><div class="hf-bubble hf-assistant">Olá! Que tipo de leitura você procura? Posso sugerir livros, ajudar na busca e conversar sobre autores e histórias.</div></div>
+  <div class="hf-chat-prompts"><button type="button" data-prompt="Quero uma recomendação de livro. Pergunte sobre meus gostos para me ajudar.">Quero uma indicação</button><button type="button" data-prompt="Quais livros de Tecnologia estão disponíveis no catálogo?">Explorar o catálogo</button></div>
+  <p class="hf-chat-status" id="hf-chat-status" role="status"></p>
+  <form id="hf-chat-form"><label class="hf-sr" for="hf-chat-question">Sua mensagem</label><textarea id="hf-chat-question" maxlength="2000" rows="2" placeholder="Pergunte sobre livros, autores ou gêneros…" required></textarea><button type="submit" id="hf-chat-send" aria-label="Enviar mensagem">Enviar ↗</button></form>
+  <footer class="hf-chat-foot">A IA pode errar. Confira os detalhes dos livros. <a href="/chatbot">Minhas preferências e histórico</a></footer>
+</aside>
+<button class="hf-chat-launch" id="hf-chat-launch" type="button" aria-controls="hf-chat" aria-expanded="false"><span aria-hidden="true">✦</span> Que livro ler agora?</button>
+<script src="/catalogo-chat.js" defer></script>
 
 </body>
 </html>

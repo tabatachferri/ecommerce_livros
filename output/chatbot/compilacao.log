@@ -1,0 +1,39 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< br.com.ecommercelivros:ecommerce-livros >---------------
+[INFO] Building ecommerce-livros 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ ecommerce-livros ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Copying 44 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ecommerce-livros ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 111 source files with javac [debug parameters release 25] to target\classes
+[INFO] /C:/Users/TABATACRISTINAHENRIQ/IdeaProjects/ecommerce-livros/src/main/java/br/com/ecommercelivros/config/CargaChatbot.java: Some input files use or override a deprecated API.
+[INFO] /C:/Users/TABATACRISTINAHENRIQ/IdeaProjects/ecommerce-livros/src/main/java/br/com/ecommercelivros/config/CargaChatbot.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ ecommerce-livros ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ecommerce-livros ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ ecommerce-livros ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ ecommerce-livros ---
+[INFO] Building jar: C:\Users\TABATACRISTINAHENRIQ\IdeaProjects\ecommerce-livros\target\ecommerce-livros-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.1:repackage (repackage) @ ecommerce-livros ---
+[INFO] Replacing main artifact C:\Users\TABATACRISTINAHENRIQ\IdeaProjects\ecommerce-livros\target\ecommerce-livros-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\TABATACRISTINAHENRIQ\IdeaProjects\ecommerce-livros\target\ecommerce-livros-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  08:19 min
+[INFO] Finished at: 2026-11-24T05:50:32-03:00
+[INFO] ------------------------------------------------------------------------

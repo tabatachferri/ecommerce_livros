@@ -1,0 +1,458 @@
+{
+  "formato" : "livraria-hf-rnf0044-v1",
+  "exportadoEm" : "2026-11-24T08:56:36.275445100Z",
+  "criterioHistorico" : "Somente compras ENTREGUE",
+  "clientes" : [ {
+    "clienteId" : 1,
+    "contextoAtual" : {
+      "cliente" : "cliente-1",
+      "preferencias" : [ "Tecnologia" ],
+      "interesses" : "“Quero aprender programação e desenvolvimento de sistemas.”",
+      "catalogo" : [ {
+        "id" : 3,
+        "titulo" : "Percursos da História (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "História" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 24.00,
+        "estoqueFisico" : 97
+      }, {
+        "id" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 12.00,
+        "estoqueFisico" : 88
+      }, {
+        "id" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 18.00,
+        "estoqueFisico" : 92
+      }, {
+        "id" : 5,
+        "titulo" : "Entendendo Algoritmos",
+        "autor" : "Aditya Y. Bhargava",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Guia ilustrado de busca, ordenação, recursão, tabelas hash, árvores e grafos. Apresenta análise de eficiência e exemplos em Python para iniciantes.",
+        "preco" : 96.00,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 7,
+        "titulo" : "A revolução dos bichos",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Fábula política em que animais tomam uma fazenda e os novos líderes reproduzem a opressão. Aborda poder, propaganda e desigualdade.",
+        "preco" : 34.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 8,
+        "titulo" : "Sapiens (Nova edição)",
+        "autor" : "Yuval Noah Harari",
+        "categorias" : [ "História" ],
+        "sinopse" : "Panorama da história humana, das sociedades de caçadores-coletores à agricultura, aos impérios e à ciência. Explora cooperação, crenças e transformações sociais.",
+        "preco" : 129.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 4,
+        "titulo" : "Curso Intensivo de Python",
+        "autor" : "Eric Matthes",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Introdução prática à programação em Python. Trabalha variáveis, listas, classes e testes, com projetos de jogos, visualização de dados e aplicações web.",
+        "preco" : 169.00,
+        "estoqueFisico" : 14
+      }, {
+        "id" : 6,
+        "titulo" : "1984",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Romance distópico sobre Winston Smith em uma sociedade de vigilância, controle da linguagem e manipulação da memória. Discute liberdade, verdade e totalitarismo.",
+        "preco" : 47.90,
+        "estoqueFisico" : 14
+      } ],
+      "comprasEntregues" : [ {
+        "pedidoId" : 14,
+        "livroId" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "categorias" : [ "Tecnologia" ],
+        "quantidade" : 3
+      } ]
+    },
+    "avaliacoes" : [ {
+      "mensagemId" : 1,
+      "pergunta" : "uais livros de tecnologia estão disponíveis no catálogo?",
+      "respostaOriginal" : "Os livros de tecnologia disponíveis no catálogo são:\n\n1. \"Fundamentos de Tecnologia (Demonstração)\" - Autor: Autor de demonstração HF\n   Categorias: Tecnologia\n   Sinopse: Livro fictício para demonstração acadêmica do histórico de vendas.\n   Preço: R$ 18.00\n   Estoque físico: 92 exemplares\n\n2. \"Horizontes da Literatura (Demonstração)\" - Autor: Autor de demonstração HF\n   Categorias: Literatura\n   Sinopse: Livro fictício para demonstração acadêmica do histórico de vendas.\n   Preço: R$ 12.00\n   Estoque físico: 88 exemplares\n\n3. \"Percursos da História (Demonstração)\" - Autor: Autor de demonstração HF\n   Categorias: História\n   Sinopse: Livro fictício para demonstração acadêmica do histórico de vendas.\n   Preço: R$ 24.00\n   Estoque físico: 97 exemplares\n\nEstes três livros estão disponíveis no catálogo e podem ser encontrados na loja.",
+      "modelo" : "qwen2.5:1.5b",
+      "util" : false,
+      "correcao" : "Liste apenas os livros da categoria Tecnologia. Neste catálogo, somente Fundamentos de Tecnologia (Demonstração) pertence a essa categoria. Não inclua os livros de Literatura e História nessa busca.",
+      "contextoDaResposta" : {
+        "cliente" : "cliente-1",
+        "preferencias" : [ ],
+        "interesses" : "",
+        "catalogo" : [ {
+          "id" : 3,
+          "titulo" : "Percursos da História (Demonstração)",
+          "autor" : "Autor de demonstração HF",
+          "categorias" : [ "História" ],
+          "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+          "preco" : 24.00,
+          "estoqueFisico" : 97
+        }, {
+          "id" : 1,
+          "titulo" : "Horizontes da Literatura (Demonstração)",
+          "autor" : "Autor de demonstração HF",
+          "categorias" : [ "Literatura" ],
+          "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+          "preco" : 12.00,
+          "estoqueFisico" : 88
+        }, {
+          "id" : 2,
+          "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+          "autor" : "Autor de demonstração HF",
+          "categorias" : [ "Tecnologia" ],
+          "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+          "preco" : 18.00,
+          "estoqueFisico" : 92
+        } ],
+        "comprasEntregues" : [ {
+          "pedidoId" : 14,
+          "livroId" : 2,
+          "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+          "categorias" : [ "Tecnologia" ],
+          "quantidade" : 3
+        } ]
+      }
+    }, {
+      "mensagemId" : 3,
+      "pergunta" : "Considerando minhas compras entregues e minhas preferências, qual livro do catálogo combina comigo? Se eu já o comprei, avise.",
+      "respostaOriginal" : "Peço desculpas pela confusão, mas não há nenhum livro do catálogo que você já comprou. Portanto, não há recomendação para você. Se você deseja, posso sugerir livros relacionados a tecnologia, literatura e história, conforme as suas preferências.",
+      "modelo" : "qwen2.5:1.5b",
+      "util" : false,
+      "correcao" : "",
+      "contextoDaResposta" : {
+        "cliente" : "cliente-1",
+        "preferencias" : [ "Tecnologia" ],
+        "interesses" : "“Quero aprender programação e desenvolvimento de sistemas.”",
+        "catalogo" : [ {
+          "id" : 3,
+          "titulo" : "Percursos da História (Demonstração)",
+          "autor" : "Autor de demonstração HF",
+          "categorias" : [ "História" ],
+          "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+          "preco" : 24.00,
+          "estoqueFisico" : 97
+        }, {
+          "id" : 1,
+          "titulo" : "Horizontes da Literatura (Demonstração)",
+          "autor" : "Autor de demonstração HF",
+          "categorias" : [ "Literatura" ],
+          "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+          "preco" : 12.00,
+          "estoqueFisico" : 88
+        }, {
+          "id" : 2,
+          "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+          "autor" : "Autor de demonstração HF",
+          "categorias" : [ "Tecnologia" ],
+          "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+          "preco" : 18.00,
+          "estoqueFisico" : 92
+        } ],
+        "comprasEntregues" : [ {
+          "pedidoId" : 14,
+          "livroId" : 2,
+          "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+          "categorias" : [ "Tecnologia" ],
+          "quantidade" : 3
+        } ]
+      }
+    } ]
+  }, {
+    "clienteId" : 2,
+    "contextoAtual" : {
+      "cliente" : "cliente-2",
+      "preferencias" : [ ],
+      "interesses" : "",
+      "catalogo" : [ {
+        "id" : 3,
+        "titulo" : "Percursos da História (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "História" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 24.00,
+        "estoqueFisico" : 97
+      }, {
+        "id" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 12.00,
+        "estoqueFisico" : 88
+      }, {
+        "id" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 18.00,
+        "estoqueFisico" : 92
+      }, {
+        "id" : 5,
+        "titulo" : "Entendendo Algoritmos",
+        "autor" : "Aditya Y. Bhargava",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Guia ilustrado de busca, ordenação, recursão, tabelas hash, árvores e grafos. Apresenta análise de eficiência e exemplos em Python para iniciantes.",
+        "preco" : 96.00,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 7,
+        "titulo" : "A revolução dos bichos",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Fábula política em que animais tomam uma fazenda e os novos líderes reproduzem a opressão. Aborda poder, propaganda e desigualdade.",
+        "preco" : 34.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 8,
+        "titulo" : "Sapiens (Nova edição)",
+        "autor" : "Yuval Noah Harari",
+        "categorias" : [ "História" ],
+        "sinopse" : "Panorama da história humana, das sociedades de caçadores-coletores à agricultura, aos impérios e à ciência. Explora cooperação, crenças e transformações sociais.",
+        "preco" : 129.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 4,
+        "titulo" : "Curso Intensivo de Python",
+        "autor" : "Eric Matthes",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Introdução prática à programação em Python. Trabalha variáveis, listas, classes e testes, com projetos de jogos, visualização de dados e aplicações web.",
+        "preco" : 169.00,
+        "estoqueFisico" : 14
+      }, {
+        "id" : 6,
+        "titulo" : "1984",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Romance distópico sobre Winston Smith em uma sociedade de vigilância, controle da linguagem e manipulação da memória. Discute liberdade, verdade e totalitarismo.",
+        "preco" : 47.90,
+        "estoqueFisico" : 14
+      } ],
+      "comprasEntregues" : [ {
+        "pedidoId" : 8,
+        "livroId" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "categorias" : [ "Literatura" ],
+        "quantidade" : 2
+      }, {
+        "pedidoId" : 7,
+        "livroId" : 3,
+        "titulo" : "Percursos da História (Demonstração)",
+        "categorias" : [ "História" ],
+        "quantidade" : 2
+      }, {
+        "pedidoId" : 6,
+        "livroId" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "categorias" : [ "Tecnologia" ],
+        "quantidade" : 3
+      }, {
+        "pedidoId" : 5,
+        "livroId" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "categorias" : [ "Literatura" ],
+        "quantidade" : 1
+      }, {
+        "pedidoId" : 4,
+        "livroId" : 3,
+        "titulo" : "Percursos da História (Demonstração)",
+        "categorias" : [ "História" ],
+        "quantidade" : 1
+      }, {
+        "pedidoId" : 3,
+        "livroId" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "categorias" : [ "Literatura" ],
+        "quantidade" : 4
+      }, {
+        "pedidoId" : 2,
+        "livroId" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "categorias" : [ "Tecnologia" ],
+        "quantidade" : 2
+      }, {
+        "pedidoId" : 1,
+        "livroId" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "categorias" : [ "Literatura" ],
+        "quantidade" : 2
+      } ]
+    },
+    "avaliacoes" : [ ]
+  }, {
+    "clienteId" : 3,
+    "contextoAtual" : {
+      "cliente" : "cliente-3",
+      "preferencias" : [ ],
+      "interesses" : "",
+      "catalogo" : [ {
+        "id" : 3,
+        "titulo" : "Percursos da História (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "História" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 24.00,
+        "estoqueFisico" : 97
+      }, {
+        "id" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 12.00,
+        "estoqueFisico" : 88
+      }, {
+        "id" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 18.00,
+        "estoqueFisico" : 92
+      }, {
+        "id" : 5,
+        "titulo" : "Entendendo Algoritmos",
+        "autor" : "Aditya Y. Bhargava",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Guia ilustrado de busca, ordenação, recursão, tabelas hash, árvores e grafos. Apresenta análise de eficiência e exemplos em Python para iniciantes.",
+        "preco" : 96.00,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 7,
+        "titulo" : "A revolução dos bichos",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Fábula política em que animais tomam uma fazenda e os novos líderes reproduzem a opressão. Aborda poder, propaganda e desigualdade.",
+        "preco" : 34.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 8,
+        "titulo" : "Sapiens (Nova edição)",
+        "autor" : "Yuval Noah Harari",
+        "categorias" : [ "História" ],
+        "sinopse" : "Panorama da história humana, das sociedades de caçadores-coletores à agricultura, aos impérios e à ciência. Explora cooperação, crenças e transformações sociais.",
+        "preco" : 129.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 4,
+        "titulo" : "Curso Intensivo de Python",
+        "autor" : "Eric Matthes",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Introdução prática à programação em Python. Trabalha variáveis, listas, classes e testes, com projetos de jogos, visualização de dados e aplicações web.",
+        "preco" : 169.00,
+        "estoqueFisico" : 14
+      }, {
+        "id" : 6,
+        "titulo" : "1984",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Romance distópico sobre Winston Smith em uma sociedade de vigilância, controle da linguagem e manipulação da memória. Discute liberdade, verdade e totalitarismo.",
+        "preco" : 47.90,
+        "estoqueFisico" : 14
+      } ],
+      "comprasEntregues" : [ {
+        "pedidoId" : 15,
+        "livroId" : 4,
+        "titulo" : "Curso Intensivo de Python",
+        "categorias" : [ "Tecnologia" ],
+        "quantidade" : 1
+      } ]
+    },
+    "avaliacoes" : [ ]
+  }, {
+    "clienteId" : 4,
+    "contextoAtual" : {
+      "cliente" : "cliente-4",
+      "preferencias" : [ ],
+      "interesses" : "",
+      "catalogo" : [ {
+        "id" : 3,
+        "titulo" : "Percursos da História (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "História" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 24.00,
+        "estoqueFisico" : 97
+      }, {
+        "id" : 1,
+        "titulo" : "Horizontes da Literatura (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 12.00,
+        "estoqueFisico" : 88
+      }, {
+        "id" : 2,
+        "titulo" : "Fundamentos de Tecnologia (Demonstração)",
+        "autor" : "Autor de demonstração HF",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Livro fictício para demonstração acadêmica do histórico de vendas.",
+        "preco" : 18.00,
+        "estoqueFisico" : 92
+      }, {
+        "id" : 5,
+        "titulo" : "Entendendo Algoritmos",
+        "autor" : "Aditya Y. Bhargava",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Guia ilustrado de busca, ordenação, recursão, tabelas hash, árvores e grafos. Apresenta análise de eficiência e exemplos em Python para iniciantes.",
+        "preco" : 96.00,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 7,
+        "titulo" : "A revolução dos bichos",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Fábula política em que animais tomam uma fazenda e os novos líderes reproduzem a opressão. Aborda poder, propaganda e desigualdade.",
+        "preco" : 34.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 8,
+        "titulo" : "Sapiens (Nova edição)",
+        "autor" : "Yuval Noah Harari",
+        "categorias" : [ "História" ],
+        "sinopse" : "Panorama da história humana, das sociedades de caçadores-coletores à agricultura, aos impérios e à ciência. Explora cooperação, crenças e transformações sociais.",
+        "preco" : 129.90,
+        "estoqueFisico" : 15
+      }, {
+        "id" : 4,
+        "titulo" : "Curso Intensivo de Python",
+        "autor" : "Eric Matthes",
+        "categorias" : [ "Tecnologia" ],
+        "sinopse" : "Introdução prática à programação em Python. Trabalha variáveis, listas, classes e testes, com projetos de jogos, visualização de dados e aplicações web.",
+        "preco" : 169.00,
+        "estoqueFisico" : 14
+      }, {
+        "id" : 6,
+        "titulo" : "1984",
+        "autor" : "George Orwell",
+        "categorias" : [ "Literatura" ],
+        "sinopse" : "Romance distópico sobre Winston Smith em uma sociedade de vigilância, controle da linguagem e manipulação da memória. Discute liberdade, verdade e totalitarismo.",
+        "preco" : 47.90,
+        "estoqueFisico" : 14
+      } ],
+      "comprasEntregues" : [ {
+        "pedidoId" : 16,
+        "livroId" : 6,
+        "titulo" : "1984",
+        "categorias" : [ "Literatura" ],
+        "quantidade" : 1
+      } ]
+    },
+    "avaliacoes" : [ ]
+  } ],
+  "clientesComCompras" : 4,
+  "totalAvaliacoes" : 2
+}

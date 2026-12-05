@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Finalizar compra | Livraria HF</title>
+    <link rel="stylesheet" href="/custom.css">
+    <link rel="stylesheet" href="/cliente.css">
+    <link rel="stylesheet" href="/compra.css">
+</head>
+<body><!-- Intervenção: fluxo de compra persistente, sem dados fictícios no navegador. -->
+<header class="topbar">
+    <div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">Livraria HF</span></a></div>
+</header>
+<nav class="wrap acoes"><a href="/livros">Livros</a><a href="/carrinho">Carrinho</a><a href="/clientes">Clientes</a><a
+        href="/admin">Administração</a></nav>
+<main class="wrap cliente-area"><h1>Finalizar compra</h1>
+    <!-- Intervenção: orienta endereço, valor com frete e cartões sintéticos antes do preenchimento no modo de demonstração. -->
+    <section th:replace="~{pagamento-simulacao-fragmento :: guia}"></section>
+    <p th:if="${erro}" th:text="${erro}" role="alert" class="erros" data-cy="erro-compra"></p>
+    <p th:if="${sucesso}" th:text="${sucesso}" role="status" class="sucesso" data-cy="sucesso"></p>
+    <!-- Intervenção RN0044: o checkout mostra o mesmo prazo da última inclusão, sem renová-lo ao navegar. -->
+    <section th:replace="~{reserva-fragmento :: reserva}"></section>
+
+    <!-- RF0035: endereço do perfil ou novo, com incorporação opcional ao cadastro. -->
+    <p>Cliente: <strong th:text="${carrinho.cliente.nome}"></strong></p>
+    <section><h2>1. Endereço de entrega</h2>
+        <p data-cy="endereco-selecionado" th:if="${carrinho.endereco != null}"
+           th:text="${carrinho.endereco.tipoLogradouro + ' ' + carrinho.endereco.logradouro + ', ' + carrinho.endereco.numero + ' — ' + carrinho.endereco.cidade + '/' + carrinho.endereco.estado}"></p>
+        <form method="post" action="/checkout/endereco" data-cy="endereco-perfil"><label class="campo">Endereço
+            cadastrado<select name="enderecoId" required>
+                <option value="">Selecione</option>
+                <option th:each="e : ${enderecos}" th:value="${e.id}"
+                        th:text="${e.apelido + ' — ' + e.logradouro + ', ' + e.numero}"></option>
+            </select></label>
+            <button type="submit">Usar endereço cadastrado</button>
+        </form>
+        <details data-cy="novo-endereco">
+            <summary>Cadastrar novo endereço</summary>
+            <form method="post" action="/checkout/endereco" data-cy="endereco-novo">
+                <div class="campos-grid"><label class="campo">Apelido (opcional)<input name="apelido"
+                                                                                       type="text"></label><label
+                        class="campo">Tipo de residência<input name="tipoResidencia" type="text" required></label><label
+                        class="campo">Tipo de logradouro<input name="tipoLogradouro" type="text" required></label><label
+                        class="campo">Logradouro<input name="logradouro" type="text" required></label><label
+                        class="campo">Número<input name="numero" type="text" required></label><label class="campo">Bairro<input
+                        name="bairro" type="text" required></label><label class="campo">CEP<input name="cep" type="text"
+                                                                                                  required></label><label
+                        class="campo">Cidade<input name="cidade" type="text" required></label><label class="campo">Estado
+                    (sigla)<input name="estado" type="text" required></label><label class="campo">País<input name="pais"
+                                                                                                             type="text"
+                                                                                                             required></label><label
+                        class="campo">Observações (opcional)<input name="observacoes" type="text"></label></div>
+                <label><input name="incorporar" type="checkbox" value="true"> Salvar também no perfil</label>
+                <button type="submit">Usar novo endereço</button>
+            </form>
+        </details>
+    </section>
+    <section class="resumo-compra"><h2>Resumo</h2>
+        <p>Livros: R$ <span data-cy="subtotal" th:text="${subtotal}"></span></p>
+        <p>Frete: R$ <span data-cy="frete" th:text="${frete}"></span></p>
+        <p>Total: R$ <strong data-cy="total" th:text="${total}"></strong></p>
+        <p>Cupons selecionados: R$ <span data-cy="valor-cupons" th:text="${valorCupons}"></span></p>
+        <p>Saldo para cartões: R$ <strong data-cy="restante" th:text="${restante}"></strong></p></section>
+    <!-- RF0037/RN0033–RN0036: valores integrais dos cupons e cartões com valores individualizados. -->
+    <section><h2>2. Cupons</h2>
+        <form method="post" action="/checkout/cupons" data-cy="cupons-form"><label class="campo">Códigos dos cupons
+            (separe por vírgula)<input name="codigos"
+                                       th:value="${#strings.listJoin(carrinho.codigosCupons, ', ')}"></label>
+            <button type="submit">Aplicar cupons</button>
+        </form>
+        <!-- Intervenção RF0037: os cupons disponíveis são consultados da base, sem valores fictícios na tela. -->
+        <details>
+            <summary>Consultar cupons disponíveis</summary>
+            <p data-cy="cupom-disponivel" th:each="c : ${cuponsDisponiveis}" th:attr="data-codigo=${c.codigo}"
+               th:text="${c.codigo + ' — ' + c.tipo + ' — R$ ' + c.valor}"></p></details>
+    </section>
+    <section><h2>3. Cartões de crédito</h2>
+        <article th:each="p : ${carrinho.pagamentos}" class="registro" data-cy="pagamento"><p><span
+                th:text="${p.bandeira}"></span> final <span th:text="${p.ultimosDigitos}"></span> — R$ <strong
+                th:text="${p.valor}"></strong></p>
+            <form method="post" action="/checkout/cartao/remover"><input type="hidden" name="pagamentoId"
+                                                                         th:value="${p.id}">
+                <button type="submit">Remover pagamento</button>
+            </form>
+        </article>
+        <form method="post" action="/checkout/cartao" data-cy="cartao-perfil">
+            <div class="campos-grid"><label class="campo">Cartão cadastrado<select name="cartaoId" required>
+                <option value="">Selecione</option>
+                <option th:each="c : ${cartoes}" th:value="${c.id}"
+                        th:text="${c.bandeira + ' final ' + c.ultimosDigitos + (c.preferencial ? ' (preferencial)' : '')}"></option>
+            </select></label><label class="campo">Valor neste cartão (R$)<input name="valor" type="number" min="0.01"
+                                                                                step="0.01" th:value="${restante}"
+                                                                                required></label></div>
+            <button type="submit">Adicionar cartão cadastrado</button>
+        </form>
+        <details data-cy="novo-cartao">
+            <summary>Cadastrar novo cartão</summary>
+            <form method="post" action="/checkout/cartao" data-cy="cartao-novo">
+                <div class="campos-grid"><label class="campo">Número do cartão<input name="numero" type="text" required
+                                                                                     autocomplete="off"></label><label
+                        class="campo">Nome impresso<input name="nomeImpresso" type="text" required></label><label
+                        class="campo">Bandeira<select name="bandeira" required>
+                    <option value="">Selecione</option>
+                    <option th:each="b : ${bandeiras}" th:value="${b}" th:text="${b}"></option>
+                </select></label><label class="campo">Código de segurança<input name="codigoSeguranca" type="password"
+                                                                                required
+                                                                                autocomplete="off"></label><label
+                        class="campo">Valor neste cartão (R$)<input name="valor" type="number" min="0.01" step="0.01"
+                                                                    th:value="${restante}" required></label></div>
+                <label><input name="incorporar" type="checkbox" value="true"> Salvar também no perfil</label>
+                <button type="submit">Adicionar novo cartão</button>
+            </form>
+        </details>
+    </section>
+    <form method="post" action="/checkout/finalizar" data-cy="finalizar-form">
+        <button type="submit" data-cy="finalizar" th:disabled="${carrinho.compraBloqueada or carrinho.finalizado}">
+            Finalizar compra
+        </button>
+    </form>
+</main>
+</body>
+</html>

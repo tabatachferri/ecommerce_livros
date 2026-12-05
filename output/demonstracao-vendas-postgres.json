@@ -1,0 +1,1 @@
+{"banco" : "ecommerce_livros", "porta" : 5432, "clientes" : 2, "livros" : 3, "entradas_estoque" : 3, "pedidos" : 12, "pedidos_entregues" : 8, "produtos_entregues" : 270.00, "carga_aplicada" : true}

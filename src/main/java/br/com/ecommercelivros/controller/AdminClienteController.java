@@ -8,6 +8,7 @@ public class AdminClienteController {
 
     @GetMapping("/admin/clientes")
     public String clientes() {
-        return "admin-clientes";
+        // Intervenção: consulta usa clientes persistidos, substituindo a tabela fictícia.
+        return "redirect:/clientes";
     }
 }
