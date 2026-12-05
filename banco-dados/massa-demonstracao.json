@@ -1,0 +1,333 @@
+{
+  "tabelas": [
+    {
+      "nome": "bandeira_cartao"
+    },
+    {
+      "nome": "carrinho_compra"
+    },
+    {
+      "nome": "carrinho_compra_codigos_cupons"
+    },
+    {
+      "nome": "cartao_cliente"
+    },
+    {
+      "nome": "cliente"
+    },
+    {
+      "nome": "controle_reserva"
+    },
+    {
+      "nome": "cupom"
+    },
+    {
+      "nome": "endereco_cliente"
+    },
+    {
+      "nome": "entrada_estoque"
+    },
+    {
+      "nome": "feedback_chat"
+    },
+    {
+      "nome": "fornecedor"
+    },
+    {
+      "nome": "grupo_precificacao"
+    },
+    {
+      "nome": "item_carrinho"
+    },
+    {
+      "nome": "item_pedido"
+    },
+    {
+      "nome": "item_pedido_categoria"
+    },
+    {
+      "nome": "livro"
+    },
+    {
+      "nome": "livro_categorias"
+    },
+    {
+      "nome": "log_cliente"
+    },
+    {
+      "nome": "log_operacao"
+    },
+    {
+      "nome": "mensagem_chat"
+    },
+    {
+      "nome": "notificacao_troca"
+    },
+    {
+      "nome": "pagamento_pedido"
+    },
+    {
+      "nome": "pedido_compra"
+    },
+    {
+      "nome": "pedido_troca"
+    },
+    {
+      "nome": "preferencia_leitura"
+    },
+    {
+      "nome": "preferencia_leitura_categoria"
+    },
+    {
+      "nome": "transacao_cliente"
+    },
+    {
+      "nome": "uso_cupom"
+    }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "nome": "Cliente demonstração de vendas HF",
+      "email": "demonstracao.grafico@livraria.example"
+    },
+    {
+      "id": 2,
+      "nome": "Ana Tecnologia",
+      "email": "ana.chatbot@livraria.example"
+    },
+    {
+      "id": 3,
+      "nome": "Bruno Literatura",
+      "email": "bruno.chatbot@livraria.example"
+    },
+    {
+      "id": 4,
+      "nome": "Cliente do Ensaio Final",
+      "email": "ensaio.final@livraria.example"
+    }
+  ],
+  "livros": [
+    {
+      "id": 7,
+      "titulo": "A revolução dos bichos",
+      "estoque": 12,
+      "preco": 34.9
+    },
+    {
+      "id": 5,
+      "titulo": "Entendendo Algoritmos",
+      "estoque": 12,
+      "preco": 96.0
+    },
+    {
+      "id": 8,
+      "titulo": "Sapiens (Nova edição)",
+      "estoque": 14,
+      "preco": 129.9
+    },
+    {
+      "id": 6,
+      "titulo": "1984",
+      "estoque": 13,
+      "preco": 47.9
+    },
+    {
+      "id": 4,
+      "titulo": "Curso Intensivo de Python",
+      "estoque": 13,
+      "preco": 169.0
+    },
+    {
+      "id": 1,
+      "titulo": "Horizontes da Literatura (Demonstração)",
+      "estoque": 88,
+      "preco": 12.0
+    },
+    {
+      "id": 3,
+      "titulo": "Percursos da História (Demonstração)",
+      "estoque": 97,
+      "preco": 24.0
+    },
+    {
+      "id": 2,
+      "titulo": "Fundamentos de Tecnologia (Demonstração)",
+      "estoque": 95,
+      "preco": 18.0
+    }
+  ],
+  "estados": {
+    "APROVADA": 2,
+    "ENTREGUE": 11,
+    "EM PROCESSAMENTO": 1,
+    "REPROVADA": 1,
+    "EM TRANSPORTE": 1
+  },
+  "mensagens": 24,
+  "avaliacoes": 3,
+  "preferencias": 2,
+  "cupons_disponiveis": 252,
+  "historicos": [
+    {
+      "cliente_id": 1,
+      "titulo": "Fundamentos de Tecnologia (Demonstração)",
+      "quantidade": 5
+    },
+    {
+      "cliente_id": 1,
+      "titulo": "Horizontes da Literatura (Demonstração)",
+      "quantidade": 9
+    },
+    {
+      "cliente_id": 1,
+      "titulo": "Percursos da História (Demonstração)",
+      "quantidade": 3
+    },
+    {
+      "cliente_id": 2,
+      "titulo": "Curso Intensivo de Python",
+      "quantidade": 1
+    },
+    {
+      "cliente_id": 3,
+      "titulo": "1984",
+      "quantidade": 1
+    },
+    {
+      "cliente_id": 4,
+      "titulo": "1984",
+      "quantidade": 1
+    },
+    {
+      "cliente_id": 4,
+      "titulo": "A revolução dos bichos",
+      "quantidade": 2
+    },
+    {
+      "cliente_id": 4,
+      "titulo": "Curso Intensivo de Python",
+      "quantidade": 1
+    },
+    {
+      "cliente_id": 4,
+      "titulo": "Entendendo Algoritmos",
+      "quantidade": 4
+    },
+    {
+      "cliente_id": 4,
+      "titulo": "Sapiens (Nova edição)",
+      "quantidade": 1
+    }
+  ],
+  "grafico": [
+    {
+      "mes": "11/2025",
+      "categoria": "História",
+      "valor": 0
+    },
+    {
+      "mes": "11/2025",
+      "categoria": "Literatura",
+      "valor": 0
+    },
+    {
+      "mes": "11/2025",
+      "categoria": "Tecnologia",
+      "valor": 0
+    },
+    {
+      "mes": "12/2025",
+      "categoria": "História",
+      "valor": 0
+    },
+    {
+      "mes": "12/2025",
+      "categoria": "Literatura",
+      "valor": 0
+    },
+    {
+      "mes": "12/2025",
+      "categoria": "Tecnologia",
+      "valor": 0
+    },
+    {
+      "mes": "01/2026",
+      "categoria": "História",
+      "valor": 0
+    },
+    {
+      "mes": "01/2026",
+      "categoria": "Literatura",
+      "valor": 24.0
+    },
+    {
+      "mes": "01/2026",
+      "categoria": "Tecnologia",
+      "valor": 36.0
+    },
+    {
+      "mes": "02/2026",
+      "categoria": "História",
+      "valor": 24.0
+    },
+    {
+      "mes": "02/2026",
+      "categoria": "Literatura",
+      "valor": 48.0
+    },
+    {
+      "mes": "02/2026",
+      "categoria": "Tecnologia",
+      "valor": 0
+    },
+    {
+      "mes": "03/2026",
+      "categoria": "História",
+      "valor": 0
+    },
+    {
+      "mes": "03/2026",
+      "categoria": "Literatura",
+      "valor": 12.0
+    },
+    {
+      "mes": "03/2026",
+      "categoria": "Tecnologia",
+      "valor": 54.0
+    }
+  ],
+  "contagens": {
+    "bandeira_cartao": 5,
+    "carrinho_compra": 43,
+    "carrinho_compra_codigos_cupons": 2,
+    "cartao_cliente": 3,
+    "cliente": 4,
+    "controle_reserva": 1,
+    "cupom": 254,
+    "endereco_cliente": 4,
+    "entrada_estoque": 9,
+    "feedback_chat": 3,
+    "fornecedor": 1,
+    "grupo_precificacao": 2,
+    "item_carrinho": 20,
+    "item_pedido": 20,
+    "item_pedido_categoria": 20,
+    "livro": 8,
+    "livro_categorias": 8,
+    "log_cliente": 12,
+    "log_operacao": 651,
+    "mensagem_chat": 24,
+    "notificacao_troca": 1,
+    "pagamento_pedido": 17,
+    "pedido_compra": 16,
+    "pedido_troca": 1,
+    "preferencia_leitura": 2,
+    "preferencia_leitura_categoria": 2,
+    "transacao_cliente": 16,
+    "uso_cupom": 2
+  },
+  "origem": "Cópia offline da base acadêmica isolada de validação de 02–03/12/2026, porta anterior 55433. Banco pessoal não foi acessado.",
+  "preparacao": "Credenciais públicas de teste foram redefinidas somente na cópia; o título auxiliar Contos de Dragões (Teste) foi retirado sem pedidos associados. Mensagens e avaliações históricas preservadas.",
+  "data_preparacao": "2026-12-05"
+}

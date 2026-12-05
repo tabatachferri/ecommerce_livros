@@ -13,14 +13,23 @@
   }
   // Intervenção RN0032/RNF0042: atualiza aviso e lista automaticamente se o servidor ajustar ou retirar itens.
   let consultando = false;
+  // RN0044/RF0038: uma resposta de polling não pode substituir a navegação do envio
+  // do checkout. O pedido pode estar confirmado enquanto o redirect ainda está em trânsito.
+  let navegando = false;
+  let controlador = null;
+  function interromperConsulta() { navegando = true; controlador?.abort(); }
+  document.addEventListener('submit', interromperConsulta);
+  window.addEventListener('pagehide', interromperConsulta);
   async function consultar() {
-    if (consultando) return;
+    if (consultando || navegando) return;
     consultando = true;
     try {
       const consulta = area.dataset.pedido ? `?pedidoId=${encodeURIComponent(area.dataset.pedido)}` : '';
-      const resposta = await fetch(`/carrinho/reserva${consulta}`, { credentials: 'same-origin', cache: 'no-store' });
+      controlador = new AbortController();
+      const resposta = await fetch(`/carrinho/reserva${consulta}`, { credentials: 'same-origin', cache: 'no-store', signal: controlador.signal });
       if (!resposta.ok || !resposta.headers.get('content-type')?.includes('application/json')) return;
       const estado = await resposta.json();
+      if (navegando) return; // Ignora também a resposta que já tinha terminado antes do abort().
       restante = Number(estado.segundosRestantes); recebidoEm = performance.now();
       aviso.textContent = estado.aviso || ''; aviso.hidden = !estado.aviso;
       if (estado.assinatura !== area.dataset.assinatura) {

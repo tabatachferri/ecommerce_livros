@@ -1,0 +1,31 @@
+{
+  "banco": "ecommerce_livros_entrega_final",
+  "portaPostgreSQL": 55436,
+  "url": "http://127.0.0.1:8086",
+  "modelo": "livraria-hf-v1",
+  "bancoPessoal5432Acessado": false,
+  "antes": {
+    "clientes": 4,
+    "livros": 8,
+    "pedidos": 16,
+    "mensagens": 24,
+    "feedback": 3
+  },
+  "codigoSaidaExecutor": 0,
+  "testes": {
+    "totalTests": 8,
+    "totalPassed": 8,
+    "totalFailed": 0,
+    "totalPending": 0,
+    "totalSkipped": 0,
+    "startedTestsAt": "2026-12-05T15:10:09.705Z",
+    "endedTestsAt": "2026-12-05T15:16:41.352Z"
+  },
+  "depois": {
+    "clientes": 4,
+    "livros": 8,
+    "pedidos": 16,
+    "mensagens": 32,
+    "feedback": 4
+  }
+}

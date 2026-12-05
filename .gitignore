@@ -40,3 +40,23 @@ cypress/videos/
 cypress/screenshots/
 output/testes/
 tmp/
+
+# Entrega final: segredos locais, dumps, logs e modelos são externos ao código.
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+credentials
+kaggle.json
+*.dump
+*.mv.db
+*.gguf
+*.safetensors
+*.log
+*.err
+/output/
+/ia/*
+!/ia/LEIA-ME.md

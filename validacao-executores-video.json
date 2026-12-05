@@ -1,0 +1,143 @@
+{
+  "data": "2026-12-05",
+  "execucao": "20261205-170052-181",
+  "aprovados": 11,
+  "falhas": 0,
+  "grupos": [
+    {
+      "suite": "escopo",
+      "testes": 10,
+      "aprovados": 10,
+      "duracaoMs": 285013,
+      "navegador": "electron",
+      "visivel": true
+    },
+    {
+      "suite": "roteiro",
+      "testes": 1,
+      "aprovados": 1,
+      "duracaoMs": 268860,
+      "navegador": "electron",
+      "visivel": true
+    }
+  ],
+  "etapas": [
+    {
+      "etapa": "cadastro",
+      "detalhe": {
+        "clienteId": 5,
+        "email": "cliente11384624112@exemplo.com",
+        "enderecoAlterado": true,
+        "cartoes": 3
+      }
+    },
+    {
+      "etapa": "recusa_cartao_9",
+      "detalhe": "Checkout preservado, pedido não finalizado."
+    },
+    {
+      "etapa": "pedido_criado",
+      "detalhe": {
+        "pedido": 17,
+        "clienteId": 5,
+        "itens": [
+          {
+            "id": "5",
+            "titulo": "Entendendo Algoritmos",
+            "preco": 96,
+            "estoque": 12,
+            "quantidade": 4
+          },
+          {
+            "id": "7",
+            "titulo": "A revolução dos bichos",
+            "preco": 34.9,
+            "estoque": 12,
+            "quantidade": 2
+          },
+          {
+            "id": "8",
+            "titulo": "Sapiens (Nova edição)",
+            "preco": 129.9,
+            "estoque": 14,
+            "quantidade": 1
+          },
+          {
+            "id": "4",
+            "titulo": "Curso Intensivo de Python",
+            "preco": 169,
+            "estoque": 13,
+            "quantidade": 1
+          },
+          {
+            "id": "6",
+            "titulo": "1984",
+            "preco": 47.9,
+            "estoque": 13,
+            "quantidade": 1
+          }
+        ],
+        "cartoes": 3,
+        "cupomInicial": 20
+      }
+    },
+    {
+      "etapa": "status",
+      "detalhe": {
+        "pedido": 17,
+        "status": "APROVADA"
+      }
+    },
+    {
+      "etapa": "status",
+      "detalhe": {
+        "pedido": 17,
+        "status": "EM TRANSPORTE"
+      }
+    },
+    {
+      "etapa": "status",
+      "detalhe": {
+        "pedido": 17,
+        "status": "ENTREGUE"
+      }
+    },
+    {
+      "etapa": "saldo_recompra",
+      "detalhe": {
+        "saldo": 83,
+        "credito": 96
+      }
+    },
+    {
+      "etapa": "recompra",
+      "detalhe": {
+        "pedido": 18,
+        "origem": 17,
+        "cupom": "TROCA-2a38f56c-69e3-4003-9d73-5b6dee138b61",
+        "credito": 96,
+        "unidadesTrocadas": 1
+      }
+    },
+    {
+      "etapa": "status",
+      "detalhe": {
+        "pedido": 18,
+        "status": "APROVADA"
+      }
+    }
+  ],
+  "bancoApos": {
+    "banco": "ecommerce_livros_entrega_final",
+    "modelos": [
+      {
+        "modelo": "livraria-hf-v1"
+      }
+    ],
+    "pedidos": 18,
+    "clientes": 5
+  },
+  "regressao": "Resposta HTTP real da finalização atrasada em 2500 ms; polling não substituiu a confirmação.",
+  "ambiente": "PostgreSQL temporário 55437, aplicação 8085, Electron visível e Ollama livraria-hf-v1.",
+  "limite": "Os outros 119 cenários do PPT não foram reexecutados nesta validação."
+}

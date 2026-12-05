@@ -1,0 +1,21 @@
+﻿CÓDIGO-FONTE — ENTREGA FINAL LES — 05/12/2026
+
+Frontend e backend completos em src/main; testes Java em src/test;
+testes Cypress e configurações na raiz/cypress; scripts operacionais em scripts;
+ferramentas/notebooks de IA em tools/ia; banco acadêmico em banco-dados.
+README atualizado e exemplo de configuração sem senha pessoal.
+
+Credenciais públicas acadêmicas nos testes, hashes das contas sintéticas e a
+chave demonstrativa necessária à carga de cartões foram mantidos de propósito.
+Não são credenciais pessoais nem autorização para uso em produção. A senha
+local do PostgreSQL e a conta administrativa são configuradas no computador
+de quem instalar. Nenhum arquivo de segredo local foi selecionado.
+
+Não incluídos: .git, .idea, .vscode, node_modules, target, bin, data, tmp,
+output, logs, capturas, banco pessoal, arquivos físicos do PostgreSQL,
+histórico de conversas do Codex, GGUF, documentos/PPT e vídeo.
+O GGUF e as evidências completas de IA são entregues separadamente.
+As saídas dos notebooks foram removidas; as células de código foram mantidas.
+
+Verifique a integridade com SHA256SUMS.txt. O pacote não é um instalador:
+requer Java 25, PostgreSQL 18 e Ollama, conforme README.

@@ -10,7 +10,9 @@
     "test:e2e:trocas": "cypress run --browser electron --spec cypress/e2e/trocas.cy.js",
     "test:e2e:grafico": "cypress run --browser electron --config-file cypress.grafico.config.js",
     "test:e2e:chatbot:escopo": "cypress run --browser electron --config-file cypress.escopo.config.js",
-    "test:e2e:chatbot": "cypress run --browser electron --config-file cypress.chatbot.config.js"
+    "test:e2e:chatbot": "cypress run --browser electron --config-file cypress.chatbot.config.js",
+    "test:e2e:escopo-video": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/testar-video.ps1 -Suite Escopo -Visivel",
+    "test:e2e:roteiro-video": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/testar-video.ps1 -Suite Roteiro -Visivel"
   },
   "devDependencies": {
     "cypress": "^16.1.0"
